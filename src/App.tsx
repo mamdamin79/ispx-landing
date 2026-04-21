@@ -57,12 +57,12 @@ function App() {
         sx={{
           minHeight: "100vh",
           background: `
-              radial-gradient(circle at top right, ${alpha(
-                "#1d4ed8",
-                0.08
-              )}, transparent 22%),
-              linear-gradient(180deg, #f4f7fb 0%, #eef3f8 100%)
-            `,
+            radial-gradient(circle at top right, ${alpha(
+              "#1d4ed8",
+              0.08
+            )}, transparent 22%),
+            linear-gradient(180deg, #f4f7fb 0%, #eef3f8 100%)
+          `,
         }}
       >
         <AppBar
@@ -77,17 +77,21 @@ function App() {
         >
           <Toolbar
             sx={{
-              minHeight: 96,
+              minHeight: { xs: 128, sm: 112, md: 96 },
               px: { xs: 2, md: 3 },
-              gap: 2,
+              py: { xs: 1.5, sm: 2 },
+              gap: { xs: 1.5, md: 2 },
+              flexDirection: { xs: "column", md: "row" },
+              alignItems: "center",
               justifyContent: "space-between",
             }}
           >
             <Paper
               elevation={0}
               sx={{
-                width: RIGHT_DRAWER_WIDTH,
-                height: 58,
+                width: { xs: "100%", md: RIGHT_DRAWER_WIDTH },
+                maxWidth: { md: RIGHT_DRAWER_WIDTH },
+                height: { xs: 52, sm: 56, md: 58 },
                 px: 2.5,
                 borderRadius: 3.5,
                 display: "flex",
@@ -99,6 +103,7 @@ function App() {
                 letterSpacing: 0.3,
                 flexShrink: 0,
                 boxShadow: "0 18px 36px rgba(22, 58, 99, 0.24)",
+                order: { xs: 1, md: 1 },
               }}
             >
               نشان سامانه
@@ -108,10 +113,12 @@ function App() {
               sx={{
                 flex: 1,
                 minWidth: 0,
+                width: "100%",
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",
                 justifyContent: "center",
+                order: { xs: 3, md: 2 },
               }}
             >
               <Typography
@@ -119,8 +126,11 @@ function App() {
                 sx={{
                   fontWeight: 800,
                   color: "#16324f",
-                  mb: 1.5,
+                  mb: { xs: 1, md: 1.5 },
+                  px: { xs: 1, sm: 2 },
                   textAlign: "center",
+                  fontSize: { xs: "1rem", sm: "1.1rem", md: "1.25rem" },
+                  lineHeight: 1.7,
                 }}
               >
                 برنامه توسعه نظام مبادلات پیمانکاری فرعی ایران
@@ -128,12 +138,12 @@ function App() {
 
               <Stack
                 direction="row"
-                spacing={1}
+                spacing={{ xs: 0.8, sm: 1 }}
                 useFlexGap
                 flexWrap="wrap"
                 justifyContent="center"
                 alignItems="center"
-                sx={{ width: "100%" }}
+                sx={{ width: "100%", maxWidth: 760 }}
               >
                 {navItems.map((item, index) => (
                   <Button
@@ -143,9 +153,10 @@ function App() {
                     sx={{
                       minWidth: 0,
                       borderRadius: 999,
-                      px: 2.2,
-                      py: 0.9,
+                      px: { xs: 1.6, sm: 2.2 },
+                      py: { xs: 0.7, sm: 0.9 },
                       fontWeight: 700,
+                      fontSize: { xs: "0.72rem", sm: "0.82rem" },
                       color: index === 0 ? "#fff" : "#334155",
                       bgcolor: index === 0 ? "#163a63" : alpha("#ffffff", 0.72),
                       boxShadow:
@@ -169,16 +180,19 @@ function App() {
 
             <Box
               sx={{
-                width: LEFT_DRAWER_WIDTH,
+                width: { xs: "100%", md: LEFT_DRAWER_WIDTH },
                 display: "flex",
                 justifyContent: "center",
                 flexShrink: 0,
+                order: { xs: 2, md: 3 },
               }}
             >
               <Button
                 variant="contained"
                 sx={{
-                  height: 58,
+                  width: { xs: "100%", sm: "auto" },
+                  minWidth: { sm: 160 },
+                  height: { xs: 52, sm: 56, md: 58 },
                   px: 4,
                   borderRadius: 999,
                   bgcolor: "#163a63",
@@ -200,21 +214,23 @@ function App() {
         <Box
           sx={{
             display: "flex",
-            gap: 2.5,
-            p: 2.5,
+            flexDirection: { xs: "column", lg: "row" },
+            gap: { xs: 2, md: 2.5 },
+            p: { xs: 1.5, sm: 2, md: 2.5 },
           }}
         >
           <Box
             component="aside"
             sx={{
-              width: LEFT_DRAWER_WIDTH,
+              width: { xs: "100%", lg: LEFT_DRAWER_WIDTH },
               flexShrink: 0,
+              order: { xs: 3, lg: 1 },
             }}
           >
             <Paper
               elevation={0}
               sx={{
-                borderRadius: 5,
+                borderRadius: { xs: 4, md: 5 },
                 overflow: "hidden",
                 bgcolor: alpha("#ffffff", 0.95),
                 boxShadow: "0 20px 45px rgba(15, 23, 42, 0.09)",
@@ -222,7 +238,7 @@ function App() {
             >
               <Box
                 sx={{
-                  p: 2.5,
+                  p: { xs: 2, md: 2.5 },
                   background:
                     "linear-gradient(135deg, #163a63 0%, #214f86 100%)",
                   color: "#fff",
@@ -245,7 +261,7 @@ function App() {
                     sx={{
                       justifyContent: "flex-start",
                       borderRadius: 3,
-                      py: 1.3,
+                      py: { xs: 1.15, md: 1.3 },
                       px: 1.8,
                       fontWeight: 700,
                       color: index === 0 ? "#fff" : "#334155",
@@ -275,14 +291,15 @@ function App() {
             sx={{
               flexGrow: 1,
               minWidth: 0,
+              order: { xs: 1, lg: 2 },
             }}
           >
             <Stack spacing={2.5}>
               <Paper
                 elevation={0}
                 sx={{
-                  p: { xs: 2.5, md: 3.5 },
-                  borderRadius: 6,
+                  p: { xs: 2, sm: 2.5, md: 3.5 },
+                  borderRadius: { xs: 4, md: 6 },
                   color: "#fff",
                   position: "relative",
                   overflow: "hidden",
@@ -307,10 +324,15 @@ function App() {
                     label="سامانه خدمات پیمانکاری فرعی"
                     sx={{
                       alignSelf: "flex-start",
+                      maxWidth: "100%",
                       bgcolor: alpha("#ffffff", 0.16),
                       color: "#fff",
                       fontWeight: 700,
                       boxShadow: "0 10px 22px rgba(0,0,0,0.12)",
+                      "& .MuiChip-label": {
+                        px: { xs: 1.25, sm: 1.5 },
+                        whiteSpace: "normal",
+                      },
                     }}
                   />
 
@@ -319,7 +341,7 @@ function App() {
                     sx={{
                       fontWeight: 900,
                       lineHeight: 1.5,
-                      fontSize: { xs: "1.6rem", md: "2.1rem" },
+                      fontSize: { xs: "1.35rem", sm: "1.6rem", md: "2.1rem" },
                     }}
                   >
                     درگاه رسمی، یکپارچه و مدرن برای مدیریت تعاملات، عضویت و
@@ -332,6 +354,7 @@ function App() {
                       lineHeight: 2,
                       color: alpha("#ffffff", 0.92),
                       maxWidth: 760,
+                      fontSize: { xs: "0.92rem", sm: "1rem" },
                     }}
                   >
                     این سامانه برای ارائه خدمات رسمی، تسهیل ارتباط میان فعالان
@@ -339,10 +362,15 @@ function App() {
                     ها و فرآیندهای اجرایی طراحی شده است.
                   </Typography>
 
-                  <Stack direction="row" spacing={1.5} flexWrap="wrap">
+                  <Stack
+                    direction={{ xs: "column", sm: "row" }}
+                    spacing={1.5}
+                    flexWrap="wrap"
+                  >
                     <Button
                       variant="contained"
                       sx={{
+                        width: { xs: "100%", sm: "auto" },
                         bgcolor: "#fff",
                         color: "#163a63",
                         borderRadius: 999,
@@ -360,6 +388,7 @@ function App() {
                     <Button
                       variant="outlined"
                       sx={{
+                        width: { xs: "100%", sm: "auto" },
                         borderRadius: 999,
                         px: 3,
                         py: 1,
@@ -386,7 +415,7 @@ function App() {
                     elevation={0}
                     sx={{
                       flex: 1,
-                      p: 2.5,
+                      p: { xs: 2, md: 2.5 },
                       borderRadius: 4,
                       bgcolor: alpha("#ffffff", 0.96),
                       boxShadow: "0 16px 34px rgba(15, 23, 42, 0.08)",
@@ -394,7 +423,7 @@ function App() {
                   >
                     <Typography
                       sx={{
-                        fontSize: 30,
+                        fontSize: { xs: 26, md: 30 },
                         fontWeight: 900,
                         color: "#163a63",
                         mb: 0.5,
@@ -410,7 +439,7 @@ function App() {
               <Paper
                 elevation={0}
                 sx={{
-                  borderRadius: 5,
+                  borderRadius: { xs: 4, md: 5 },
                   overflow: "hidden",
                   bgcolor: alpha("#ffffff", 0.96),
                   boxShadow: "0 20px 44px rgba(15, 23, 42, 0.08)",
@@ -418,8 +447,8 @@ function App() {
               >
                 <Box
                   sx={{
-                    px: 3,
-                    py: 2.2,
+                    px: { xs: 2, md: 3 },
+                    py: { xs: 1.8, md: 2.2 },
                     background:
                       "linear-gradient(180deg, #f8fbff 0%, #eef4fa 100%)",
                   }}
@@ -429,7 +458,7 @@ function App() {
                   </Typography>
                 </Box>
 
-                <Box sx={{ p: 3 }}>
+                <Box sx={{ p: { xs: 2, md: 3 } }}>
                   <Typography
                     variant="body1"
                     sx={{ color: "text.secondary", lineHeight: 2, mb: 2.5 }}
@@ -441,9 +470,9 @@ function App() {
 
                   <Box
                     sx={{
-                      minHeight: 340,
+                      minHeight: { xs: 220, sm: 280, md: 340 },
                       borderRadius: 4,
-                      p: 3,
+                      p: { xs: 2, md: 3 },
                       bgcolor: "#f8fbfd",
                       boxShadow: "inset 0 2px 12px rgba(15, 23, 42, 0.04)",
                     }}
@@ -467,15 +496,16 @@ function App() {
           <Box
             component="aside"
             sx={{
-              width: RIGHT_DRAWER_WIDTH,
+              width: { xs: "100%", lg: RIGHT_DRAWER_WIDTH },
               flexShrink: 0,
+              order: { xs: 2, lg: 3 },
             }}
           >
             <Stack spacing={2}>
               <Paper
                 elevation={0}
                 sx={{
-                  borderRadius: 5,
+                  borderRadius: { xs: 4, md: 5 },
                   overflow: "hidden",
                   bgcolor: alpha("#ffffff", 0.95),
                   boxShadow: "0 20px 45px rgba(15, 23, 42, 0.09)",
@@ -483,7 +513,7 @@ function App() {
               >
                 <Box
                   sx={{
-                    p: 2.5,
+                    p: { xs: 2, md: 2.5 },
                     background:
                       "linear-gradient(180deg, #f8fbff 0%, #eef4fa 100%)",
                   }}
@@ -499,13 +529,24 @@ function App() {
                   </Typography>
                 </Box>
 
-                <Stack spacing={1.2} sx={{ p: 1.5 }}>
+                <Stack
+                  spacing={1.2}
+                  sx={{
+                    p: 1.5,
+                    display: "grid",
+                    gridTemplateColumns: {
+                      xs: "1fr",
+                      sm: "repeat(2, minmax(0, 1fr))",
+                      lg: "1fr",
+                    },
+                  }}
+                >
                   {quickLinks.map((item) => (
                     <Paper
                       key={item}
                       elevation={0}
                       sx={{
-                        p: 1.8,
+                        p: { xs: 1.5, md: 1.8 },
                         borderRadius: 3,
                         bgcolor: "#ffffff",
                         boxShadow: "0 12px 26px rgba(15, 23, 42, 0.07)",
@@ -534,8 +575,8 @@ function App() {
               <Paper
                 elevation={0}
                 sx={{
-                  p: 2.5,
-                  borderRadius: 5,
+                  p: { xs: 2, md: 2.5 },
+                  borderRadius: { xs: 4, md: 5 },
                   bgcolor: alpha("#ffffff", 0.95),
                   boxShadow: "0 20px 44px rgba(15, 23, 42, 0.08)",
                 }}
