@@ -31,15 +31,12 @@ export function LeftSidebar({ items }: LeftSidebarProps) {
         <Box
           sx={{
             p: { xs: 2, md: 2.5 },
-            background: "linear-gradient(135deg, #163a63 0%, #214f86 100%)",
+            background: "linear-gradient(180deg, #f8fbff 0%, #eef4fa 100%)",
             color: "#fff",
           }}
         >
-          <Typography sx={{ fontWeight: 800, mb: 0.5 }}>
+          <Typography sx={{ fontWeight: 800, mb: 0.5, color: "#16324f" }}>
             {t("layout.leftSidebar.title")}
-          </Typography>
-          <Typography variant="body2" sx={{ opacity: 0.82 }}>
-            {t("layout.leftSidebar.subtitle")}
           </Typography>
         </Box>
 

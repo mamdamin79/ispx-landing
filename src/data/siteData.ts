@@ -29,11 +29,13 @@ export const navItems: NavItem[] = [
 ];
 
 export const sideMenu = [
-  "sideMenu.intro",
-  "sideMenu.eServices",
-  "sideMenu.membershipProcess",
-  "sideMenu.notices",
-  "sideMenu.regulations",
+  "sideMenu.targetSectors",
+  "sideMenu.supplyChains",
+  "sideMenu.developmentRoadmap",
+  "sideMenu.availableServices",
+  "sideMenu.smeSupportPrograms",
+  "sideMenu.successStories",
+  "sideMenu.resourceArchive",
 ];
 
 export const newsItems: NewsItem[] = [

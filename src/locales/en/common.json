@@ -10,7 +10,6 @@
   "nav.faq": "FAQ",
   "nav.contact": "Contact",
   "layout.leftSidebar.title": "Internal Menu",
-  "layout.leftSidebar.subtitle": "Quick access to platform sections",
   "layout.news.title": "News and Events",
   "layout.news.item.1.type": "Event",
   "layout.news.item.1.title": "Specialized meeting on subcontracting collaboration development scheduled for next month",
@@ -38,11 +37,6 @@
   "quickLinks.latestNotices": "Latest Notices",
   "quickLinks.docs": "Documentation",
   "quickLinks.opportunities": "Collaboration Opportunities",
-  "sideMenu.intro": "Platform Overview",
-  "sideMenu.eServices": "Electronic Services",
-  "sideMenu.membershipProcess": "Membership Process",
-  "sideMenu.notices": "Notices",
-  "sideMenu.regulations": "Regulations and Documents",
   "about.eyebrow": "About",
   "about.title": "Introducing the platform vision, mission, and structure",
   "about.description": "This section can present the platform position, operational goals, core audience, and its role in developing the subcontracting exchange ecosystem.",
@@ -158,5 +152,12 @@
   "faq.item.10.question": "How does enterprise development work within the ISPX framework?",
   "faq.item.10.answer": "Improving the quality level of enterprises in a given industry is achieved through a multi-stage process led by development institutions. First, customer and buyer needs must be identified. Then, the capabilities and performance levels of contractors must be assessed to determine whether they can meet those needs. By aligning supplier capabilities with buyer requirements and creating connections between them, SMEs can be upgraded from lower levels to higher levels through a structured improvement program.",
   "faq.item.11.question": "Who are the stakeholders of the subcontracting exchange development program?",
-  "faq.item.11.answer": "All contractors and employers can be considered stakeholders in this development program. This includes ordering businesses or main contractors that want to outsource part of their production process or total output in order to use the specialized capacities of other firms or improve their responsiveness to market demand. It also includes supplier businesses or subcontractors that aim to produce part of another company's production process or a share of its total production according to order requirements."
+  "faq.item.11.answer": "All contractors and employers can be considered stakeholders in this development program. This includes ordering businesses or main contractors that want to outsource part of their production process or total output in order to use the specialized capacities of other firms or improve their responsiveness to market demand. It also includes supplier businesses or subcontractors that aim to produce part of another company's production process or a share of its total production according to order requirements.",
+  "sideMenu.targetSectors": "Target Sectors / Industries",
+  "sideMenu.supplyChains": "Supply Chains",
+  "sideMenu.developmentRoadmap": "Development Roadmap",
+  "sideMenu.availableServices": "Available Services",
+  "sideMenu.smeSupportPrograms": "SME Support Programs",
+  "sideMenu.successStories": "Success Stories",
+  "sideMenu.resourceArchive": "Resource Archive"
 }
