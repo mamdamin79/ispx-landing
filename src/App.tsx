@@ -1,126 +1,560 @@
-import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "./assets/vite.svg";
-import heroImg from "./assets/hero.png";
-import "./App.css";
-import { Button } from "@mui/material";
+import {
+  AppBar,
+  alpha,
+  Box,
+  Button,
+  Chip,
+  CssBaseline,
+  Paper,
+  Stack,
+  Toolbar,
+  Typography,
+  useTheme,
+} from "@mui/material";
+
+const LEFT_DRAWER_WIDTH = 250;
+const RIGHT_DRAWER_WIDTH = 300;
+
+const navItems = [
+  "صفحه اصلی",
+  "درباره سامانه",
+  "فهرست اعضا",
+  "ثبت نام",
+  "پرسش های متداول",
+  "ارتباط با ما",
+];
+
+const sideMenu = [
+  "معرفی سامانه",
+  "خدمات الکترونیکی",
+  "فرآیند عضویت",
+  "اطلاعیه ها",
+  "اسناد و مقررات",
+];
+
+const quickLinks = [
+  "راهنمای ثبت نام",
+  "آخرین اطلاعیه ها",
+  "مستندات",
+  "فرصت های همکاری",
+];
+
+const stats = [
+  { value: "۲۴۵+", label: "شرکت عضو" },
+  { value: "۵۸", label: "پروژه فعال" },
+  { value: "۹۲%", label: "رضایت کاربران" },
+];
 
 function App() {
-  const [count, setCount] = useState(0);
+  const theme = useTheme();
 
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        {/* <button
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+      <CssBaseline />
+
+      <Box
+        dir="rtl"
+        sx={{
+          minHeight: "100vh",
+          background: `
+              radial-gradient(circle at top right, ${alpha(
+                "#1d4ed8",
+                0.08
+              )}, transparent 22%),
+              linear-gradient(180deg, #f4f7fb 0%, #eef3f8 100%)
+            `,
+        }}
+      >
+        <AppBar
+          position="sticky"
+          elevation={0}
+          sx={{
+            bgcolor: alpha("#ffffff", 0.86),
+            color: "#0f172a",
+            backdropFilter: "blur(14px)",
+            boxShadow: "0 12px 35px rgba(15, 23, 42, 0.08)",
+          }}
         >
-          Count is {count}
-        </button> */}
-        <Button
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+          <Toolbar
+            sx={{
+              minHeight: 96,
+              px: { xs: 2, md: 3 },
+              gap: 2,
+              justifyContent: "space-between",
+            }}
+          >
+            <Paper
+              elevation={0}
+              sx={{
+                width: RIGHT_DRAWER_WIDTH,
+                height: 58,
+                px: 2.5,
+                borderRadius: 3.5,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                background: "linear-gradient(135deg, #163a63 0%, #21558f 100%)",
+                color: "#fff",
+                fontWeight: 800,
+                letterSpacing: 0.3,
+                flexShrink: 0,
+                boxShadow: "0 18px 36px rgba(22, 58, 99, 0.24)",
+              }}
+            >
+              نشان سامانه
+            </Paper>
+
+            <Box
+              sx={{
+                flex: 1,
+                minWidth: 0,
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <Typography
+                variant="h6"
+                sx={{
+                  fontWeight: 800,
+                  color: "#16324f",
+                  mb: 1.5,
+                  textAlign: "center",
+                }}
+              >
+                برنامه توسعه نظام مبادلات پیمانکاری فرعی ایران
+              </Typography>
+
+              <Stack
+                direction="row"
+                spacing={1}
+                useFlexGap
+                flexWrap="wrap"
+                justifyContent="center"
+                alignItems="center"
+                sx={{ width: "100%" }}
+              >
+                {navItems.map((item, index) => (
+                  <Button
+                    key={item}
+                    size="small"
+                    variant={index === 0 ? "contained" : "text"}
+                    sx={{
+                      minWidth: 0,
+                      borderRadius: 999,
+                      px: 2.2,
+                      py: 0.9,
+                      fontWeight: 700,
+                      color: index === 0 ? "#fff" : "#334155",
+                      bgcolor: index === 0 ? "#163a63" : alpha("#ffffff", 0.72),
+                      boxShadow:
+                        index === 0
+                          ? "0 12px 26px rgba(22, 58, 99, 0.20)"
+                          : "0 8px 22px rgba(15, 23, 42, 0.06)",
+                      "&:hover": {
+                        bgcolor: index === 0 ? "#112f4f" : "#ffffff",
+                        boxShadow:
+                          index === 0
+                            ? "0 14px 30px rgba(22, 58, 99, 0.24)"
+                            : "0 12px 26px rgba(15, 23, 42, 0.08)",
+                      },
+                    }}
+                  >
+                    {item}
+                  </Button>
+                ))}
+              </Stack>
+            </Box>
+
+            <Box
+              sx={{
+                width: LEFT_DRAWER_WIDTH,
+                display: "flex",
+                justifyContent: "center",
+                flexShrink: 0,
+              }}
+            >
+              <Button
+                variant="contained"
+                sx={{
+                  height: 58,
+                  px: 4,
+                  borderRadius: 999,
+                  bgcolor: "#163a63",
+                  color: "#fff",
+                  fontWeight: 800,
+                  boxShadow: "0 16px 32px rgba(22, 58, 99, 0.22)",
+                  "&:hover": {
+                    bgcolor: "#112f4f",
+                    boxShadow: "0 18px 36px rgba(22, 58, 99, 0.26)",
+                  },
+                }}
+              >
+                ورود
+              </Button>
+            </Box>
+          </Toolbar>
+        </AppBar>
+
+        <Box
+          sx={{
+            display: "flex",
+            gap: 2.5,
+            p: 2.5,
+          }}
         >
-          Count is {count}
-        </Button>
-      </section>
+          <Box
+            component="aside"
+            sx={{
+              width: LEFT_DRAWER_WIDTH,
+              flexShrink: 0,
+            }}
+          >
+            <Paper
+              elevation={0}
+              sx={{
+                borderRadius: 5,
+                overflow: "hidden",
+                bgcolor: alpha("#ffffff", 0.95),
+                boxShadow: "0 20px 45px rgba(15, 23, 42, 0.09)",
+              }}
+            >
+              <Box
+                sx={{
+                  p: 2.5,
+                  background:
+                    "linear-gradient(135deg, #163a63 0%, #214f86 100%)",
+                  color: "#fff",
+                }}
+              >
+                <Typography sx={{ fontWeight: 800, mb: 0.5 }}>
+                  منوی داخلی
+                </Typography>
+                <Typography variant="body2" sx={{ opacity: 0.82 }}>
+                  دسترسی سریع به بخش های سامانه
+                </Typography>
+              </Box>
 
-      <div className="ticks"></div>
+              <Stack spacing={1.2} sx={{ p: 1.5 }}>
+                {sideMenu.map((item, index) => (
+                  <Button
+                    key={item}
+                    fullWidth
+                    variant={index === 0 ? "contained" : "text"}
+                    sx={{
+                      justifyContent: "flex-start",
+                      borderRadius: 3,
+                      py: 1.3,
+                      px: 1.8,
+                      fontWeight: 700,
+                      color: index === 0 ? "#fff" : "#334155",
+                      bgcolor: index === 0 ? "#163a63" : "#ffffff",
+                      boxShadow:
+                        index === 0
+                          ? "0 12px 28px rgba(22, 58, 99, 0.20)"
+                          : "0 10px 24px rgba(15, 23, 42, 0.05)",
+                      "&:hover": {
+                        bgcolor: index === 0 ? "#112f4f" : "#f8fbff",
+                        boxShadow:
+                          index === 0
+                            ? "0 14px 30px rgba(22, 58, 99, 0.24)"
+                            : "0 12px 28px rgba(15, 23, 42, 0.07)",
+                      },
+                    }}
+                  >
+                    {item}
+                  </Button>
+                ))}
+              </Stack>
+            </Paper>
+          </Box>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+          <Box
+            component="main"
+            sx={{
+              flexGrow: 1,
+              minWidth: 0,
+            }}
+          >
+            <Stack spacing={2.5}>
+              <Paper
+                elevation={0}
+                sx={{
+                  p: { xs: 2.5, md: 3.5 },
+                  borderRadius: 6,
+                  color: "#fff",
+                  position: "relative",
+                  overflow: "hidden",
+                  background:
+                    "linear-gradient(135deg, #163a63 0%, #2563a6 100%)",
+                  boxShadow: "0 24px 50px rgba(22, 58, 99, 0.24)",
+                }}
+              >
+                <Box
+                  sx={{
+                    position: "absolute",
+                    inset: 0,
+                    background: `radial-gradient(circle at 15% 20%, ${alpha(
+                      "#ffffff",
+                      0.14
+                    )}, transparent 24%)`,
+                  }}
+                />
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+                <Stack spacing={2} sx={{ position: "relative", zIndex: 1 }}>
+                  <Chip
+                    label="سامانه خدمات پیمانکاری فرعی"
+                    sx={{
+                      alignSelf: "flex-start",
+                      bgcolor: alpha("#ffffff", 0.16),
+                      color: "#fff",
+                      fontWeight: 700,
+                      boxShadow: "0 10px 22px rgba(0,0,0,0.12)",
+                    }}
+                  />
+
+                  <Typography
+                    variant="h4"
+                    sx={{
+                      fontWeight: 900,
+                      lineHeight: 1.5,
+                      fontSize: { xs: "1.6rem", md: "2.1rem" },
+                    }}
+                  >
+                    درگاه رسمی، یکپارچه و مدرن برای مدیریت تعاملات، عضویت و
+                    خدمات الکترونیکی
+                  </Typography>
+
+                  <Typography
+                    variant="body1"
+                    sx={{
+                      lineHeight: 2,
+                      color: alpha("#ffffff", 0.92),
+                      maxWidth: 760,
+                    }}
+                  >
+                    این سامانه برای ارائه خدمات رسمی، تسهیل ارتباط میان فعالان
+                    حوزه پیمانکاری فرعی و ایجاد دسترسی سریع به اطلاعات، اطلاعیه
+                    ها و فرآیندهای اجرایی طراحی شده است.
+                  </Typography>
+
+                  <Stack direction="row" spacing={1.5} flexWrap="wrap">
+                    <Button
+                      variant="contained"
+                      sx={{
+                        bgcolor: "#fff",
+                        color: "#163a63",
+                        borderRadius: 999,
+                        px: 3,
+                        py: 1,
+                        fontWeight: 800,
+                        boxShadow: "0 14px 28px rgba(0,0,0,0.14)",
+                        "&:hover": {
+                          bgcolor: "#f8fafc",
+                        },
+                      }}
+                    >
+                      ورود به خدمات
+                    </Button>
+                    <Button
+                      variant="outlined"
+                      sx={{
+                        borderRadius: 999,
+                        px: 3,
+                        py: 1,
+                        color: "#fff",
+                        borderColor: "transparent",
+                        bgcolor: alpha("#ffffff", 0.08),
+                        boxShadow: "0 10px 24px rgba(0,0,0,0.10)",
+                        "&:hover": {
+                          borderColor: "transparent",
+                          bgcolor: alpha("#ffffff", 0.12),
+                        },
+                      }}
+                    >
+                      مشاهده راهنما
+                    </Button>
+                  </Stack>
+                </Stack>
+              </Paper>
+
+              <Stack direction={{ xs: "column", md: "row" }} spacing={2}>
+                {stats.map((item) => (
+                  <Paper
+                    key={item.label}
+                    elevation={0}
+                    sx={{
+                      flex: 1,
+                      p: 2.5,
+                      borderRadius: 4,
+                      bgcolor: alpha("#ffffff", 0.96),
+                      boxShadow: "0 16px 34px rgba(15, 23, 42, 0.08)",
+                    }}
+                  >
+                    <Typography
+                      sx={{
+                        fontSize: 30,
+                        fontWeight: 900,
+                        color: "#163a63",
+                        mb: 0.5,
+                      }}
+                    >
+                      {item.value}
+                    </Typography>
+                    <Typography color="text.secondary">{item.label}</Typography>
+                  </Paper>
+                ))}
+              </Stack>
+
+              <Paper
+                elevation={0}
+                sx={{
+                  borderRadius: 5,
+                  overflow: "hidden",
+                  bgcolor: alpha("#ffffff", 0.96),
+                  boxShadow: "0 20px 44px rgba(15, 23, 42, 0.08)",
+                }}
+              >
+                <Box
+                  sx={{
+                    px: 3,
+                    py: 2.2,
+                    background:
+                      "linear-gradient(180deg, #f8fbff 0%, #eef4fa 100%)",
+                  }}
+                >
+                  <Typography sx={{ fontWeight: 800, color: "#16324f" }}>
+                    محتوای اصلی
+                  </Typography>
+                </Box>
+
+                <Box sx={{ p: 3 }}>
+                  <Typography
+                    variant="body1"
+                    sx={{ color: "text.secondary", lineHeight: 2, mb: 2.5 }}
+                  >
+                    این بخش می تواند برای نمایش اخبار رسمی، گزارش ها، فهرست
+                    خدمات، وضعیت درخواست ها و سایر محتوای کلیدی سامانه مورد
+                    استفاده قرار گیرد.
+                  </Typography>
+
+                  <Box
+                    sx={{
+                      minHeight: 340,
+                      borderRadius: 4,
+                      p: 3,
+                      bgcolor: "#f8fbfd",
+                      boxShadow: "inset 0 2px 12px rgba(15, 23, 42, 0.04)",
+                    }}
+                  >
+                    <Typography
+                      variant="h6"
+                      sx={{ fontWeight: 700, color: "#16324f", mb: 1 }}
+                    >
+                      فضای نمایش محتوا
+                    </Typography>
+                    <Typography color="text.secondary" sx={{ lineHeight: 2 }}>
+                      در این بخش می توانید جدول ها، اخبار، کارت های آماری، وضعیت
+                      کاربران، فرم ها یا داشبوردهای اجرایی را قرار دهید.
+                    </Typography>
+                  </Box>
+                </Box>
+              </Paper>
+            </Stack>
+          </Box>
+
+          <Box
+            component="aside"
+            sx={{
+              width: RIGHT_DRAWER_WIDTH,
+              flexShrink: 0,
+            }}
+          >
+            <Stack spacing={2}>
+              <Paper
+                elevation={0}
+                sx={{
+                  borderRadius: 5,
+                  overflow: "hidden",
+                  bgcolor: alpha("#ffffff", 0.95),
+                  boxShadow: "0 20px 45px rgba(15, 23, 42, 0.09)",
+                }}
+              >
+                <Box
+                  sx={{
+                    p: 2.5,
+                    background:
+                      "linear-gradient(180deg, #f8fbff 0%, #eef4fa 100%)",
+                  }}
+                >
+                  <Typography sx={{ fontWeight: 800, color: "#16324f" }}>
+                    دسترسی سریع
+                  </Typography>
+                  <Typography
+                    variant="body2"
+                    sx={{ color: "text.secondary", mt: 0.5 }}
+                  >
+                    لینک های مهم و کاربردی
+                  </Typography>
+                </Box>
+
+                <Stack spacing={1.2} sx={{ p: 1.5 }}>
+                  {quickLinks.map((item) => (
+                    <Paper
+                      key={item}
+                      elevation={0}
+                      sx={{
+                        p: 1.8,
+                        borderRadius: 3,
+                        bgcolor: "#ffffff",
+                        boxShadow: "0 12px 26px rgba(15, 23, 42, 0.07)",
+                        transition: "0.2s ease",
+                        cursor: "pointer",
+                        "&:hover": {
+                          transform: "translateY(-2px)",
+                          boxShadow: "0 18px 32px rgba(15, 23, 42, 0.10)",
+                        },
+                      }}
+                    >
+                      <Typography
+                        sx={{
+                          fontWeight: 700,
+                          color: "#334155",
+                          textAlign: "center",
+                        }}
+                      >
+                        {item}
+                      </Typography>
+                    </Paper>
+                  ))}
+                </Stack>
+              </Paper>
+
+              <Paper
+                elevation={0}
+                sx={{
+                  p: 2.5,
+                  borderRadius: 5,
+                  bgcolor: alpha("#ffffff", 0.95),
+                  boxShadow: "0 20px 44px rgba(15, 23, 42, 0.08)",
+                }}
+              >
+                <Typography sx={{ fontWeight: 800, color: "#16324f", mb: 1 }}>
+                  اطلاعیه
+                </Typography>
+                <Typography
+                  variant="body2"
+                  sx={{ lineHeight: 2, color: "text.secondary" }}
+                >
+                  آخرین اخبار، تغییرات فرآیندها و زمان بندی های رسمی می تواند در
+                  این بخش نمایش داده شود.
+                </Typography>
+              </Paper>
+            </Stack>
+          </Box>
+        </Box>
+      </Box>
     </>
   );
 }

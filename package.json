@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "lint:fix": "biome format --write && biome lint --apply-unsafe",
+    "lint:fix": "biome check --write .",
     "preview": "vite preview"
   },
   "dependencies": {
