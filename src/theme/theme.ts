@@ -36,14 +36,24 @@ export const theme = createTheme({
         input: {
           textAlign: "right",
         },
+        notchedOutline: {
+          direction: "rtl",
+          textAlign: "right",
+        },
       },
     },
     MuiInputLabel: {
       styleOverrides: {
         root: {
-          right: 28,
-          left: "auto",
+          right: 14,
+          left: "unset",
           transformOrigin: "top right",
+          "&.MuiInputLabel-outlined": {
+            transform: "translate(-4px, 16px) scale(1)",
+          },
+          "&.MuiInputLabel-outlined.MuiInputLabel-shrink": {
+            transform: "translate(-4px, -9px) scale(0.75)",
+          },
         },
       },
     },
