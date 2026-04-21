@@ -8,12 +8,14 @@ import {
   Toolbar,
   Typography,
 } from "@mui/material";
+import { NavLink } from "react-router-dom";
+import type { NavItem } from "../../data";
 
 const LEFT_DRAWER_WIDTH = 250;
 const RIGHT_DRAWER_WIDTH = 300;
 
 type HeaderProps = {
-  navItems: string[];
+  navItems: NavItem[];
 };
 
 export function Header({ navItems }: HeaderProps) {
@@ -98,11 +100,13 @@ export function Header({ navItems }: HeaderProps) {
             alignItems="center"
             sx={{ width: "100%", maxWidth: 760 }}
           >
-            {navItems.map((item, index) => (
+            {navItems.map((item) => (
               <Button
-                key={item}
+                key={item.path}
+                component={NavLink}
+                to={item.path}
+                end={item.path === "/"}
                 size="small"
-                variant={index === 0 ? "contained" : "text"}
                 sx={{
                   minWidth: 0,
                   borderRadius: 999,
@@ -110,22 +114,21 @@ export function Header({ navItems }: HeaderProps) {
                   py: { xs: 0.7, sm: 0.9 },
                   fontWeight: 700,
                   fontSize: { xs: "0.72rem", sm: "0.82rem" },
-                  color: index === 0 ? "#fff" : "#334155",
-                  bgcolor: index === 0 ? "#163a63" : alpha("#ffffff", 0.72),
-                  boxShadow:
-                    index === 0
-                      ? "0 12px 26px rgba(22, 58, 99, 0.20)"
-                      : "0 8px 22px rgba(15, 23, 42, 0.06)",
+                  color: "#334155",
+                  bgcolor: alpha("#ffffff", 0.72),
+                  boxShadow: "0 8px 22px rgba(15, 23, 42, 0.06)",
                   "&:hover": {
-                    bgcolor: index === 0 ? "#112f4f" : "#ffffff",
-                    boxShadow:
-                      index === 0
-                        ? "0 14px 30px rgba(22, 58, 99, 0.24)"
-                        : "0 12px 26px rgba(15, 23, 42, 0.08)",
+                    bgcolor: "#ffffff",
+                    boxShadow: "0 12px 26px rgba(15, 23, 42, 0.08)",
+                  },
+                  "&.active": {
+                    color: "#fff",
+                    bgcolor: "#163a63",
+                    boxShadow: "0 12px 26px rgba(22, 58, 99, 0.20)",
                   },
                 }}
               >
-                {item}
+                {item.label}
               </Button>
             ))}
           </Stack>

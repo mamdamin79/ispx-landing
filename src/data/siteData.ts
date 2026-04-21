@@ -1,15 +1,20 @@
+export type NavItem = {
+  label: string;
+  path: string;
+};
+
 export type StatItem = {
   value: string;
   label: string;
 };
 
-export const navItems = [
-  "صفحه اصلی",
-  "درباره سامانه",
-  "فهرست اعضا",
-  "ثبت نام",
-  "پرسش های متداول",
-  "ارتباط با ما",
+export const navItems: NavItem[] = [
+  { label: "صفحه اصلی", path: "/" },
+  { label: "درباره سامانه", path: "/about" },
+  { label: "فهرست اعضا", path: "/members" },
+  { label: "ثبت نام", path: "/register" },
+  { label: "پرسش های متداول", path: "/faq" },
+  { label: "ارتباط با ما", path: "/contact" },
 ];
 
 export const sideMenu = [
