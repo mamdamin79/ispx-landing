@@ -1,4 +1,4 @@
-import { alpha, Box, CssBaseline, Stack } from "@mui/material";
+import { alpha, Box, Stack } from "@mui/material";
 import {
   Header,
   Hero,
@@ -13,8 +13,6 @@ import { navItems, quickLinks, sideMenu, stats } from "./data";
 export function App() {
   return (
     <>
-      <CssBaseline />
-
       <Box
         dir="rtl"
         sx={{
