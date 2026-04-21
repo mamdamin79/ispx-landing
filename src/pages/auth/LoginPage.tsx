@@ -6,31 +6,36 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import { Link as RouterLink } from "react-router-dom";
 import { AuthFormShell, AuthTextLink } from "../../components/auth";
+import { useLocalizedPath } from "../../i18n/hooks";
 
 export function LoginPage() {
+  const { t } = useTranslation();
+  const toLocalizedPath = useLocalizedPath();
+
   return (
     <AuthFormShell
-      title="ورود به حساب کاربری"
-      description="برای دسترسی به خدمات کاربران، نام کاربری یا ایمیل و رمز عبور خود را وارد کنید."
+      title={t("auth.login.title")}
+      description={t("auth.login.description")}
       footer={
         <Typography sx={{ color: "text.secondary", textAlign: "center" }}>
-          حساب ندارید؟{" "}
+          {t("auth.login.noAccount")}{" "}
           <AuthTextLink
             component={RouterLink}
-            to="/auth/register"
+            to={toLocalizedPath("/auth/register")}
             underline="hover"
             sx={{ color: "#2563a6", fontWeight: 700 }}
           >
-            ایجاد حساب جدید
+            {t("auth.login.createAccount")}
           </AuthTextLink>
         </Typography>
       }
     >
       <Stack spacing={2}>
-        <TextField label="ایمیل یا نام کاربری" fullWidth />
-        <TextField label="رمز عبور" type="password" fullWidth />
+        <TextField label={t("auth.login.usernameOrEmail")} fullWidth />
+        <TextField label={t("auth.login.password")} type="password" fullWidth />
         <Stack
           direction={{ xs: "column", sm: "row" }}
           spacing={1}
@@ -39,15 +44,15 @@ export function LoginPage() {
         >
           <FormControlLabel
             control={<Checkbox defaultChecked />}
-            label="مرا به خاطر بسپار"
+            label={t("auth.login.rememberMe")}
           />
           <AuthTextLink
             component={RouterLink}
-            to="/auth/forgot-password"
+            to={toLocalizedPath("/auth/forgot-password")}
             underline="hover"
             sx={{ color: "#2563a6", fontWeight: 700 }}
           >
-            رمز عبور را فراموش کرده اید؟
+            {t("auth.login.forgotPassword")}
           </AuthTextLink>
         </Stack>
         <Button
@@ -60,7 +65,7 @@ export function LoginPage() {
             boxShadow: "0 14px 28px rgba(22, 58, 99, 0.18)",
           }}
         >
-          ورود به سامانه
+          {t("auth.login.submit")}
         </Button>
       </Stack>
     </AuthFormShell>

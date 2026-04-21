@@ -1,37 +1,61 @@
 import { Button, MenuItem, Stack, TextField, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import { Link as RouterLink } from "react-router-dom";
 import { AuthFormShell, AuthTextLink } from "../../components/auth";
+import { useLocalizedPath } from "../../i18n/hooks";
 
 export function AuthRegisterPage() {
+  const { t } = useTranslation();
+  const toLocalizedPath = useLocalizedPath();
+
   return (
     <AuthFormShell
-      title="ایجاد حساب کاربری"
-      description="برای شروع فرآیند عضویت و دسترسی به پنل کاربران، اطلاعات اولیه خود را تکمیل کنید."
+      title={t("auth.register.title")}
+      description={t("auth.register.description")}
       footer={
         <Typography sx={{ color: "text.secondary", textAlign: "center" }}>
-          قبلا ثبت نام کرده اید؟{" "}
+          {t("auth.register.alreadyHaveAccount")}{" "}
           <AuthTextLink
             component={RouterLink}
-            to="/auth/login"
+            to={toLocalizedPath("/auth/login")}
             underline="hover"
             sx={{ color: "#2563a6", fontWeight: 700 }}
           >
-            ورود به حساب
+            {t("auth.register.login")}
           </AuthTextLink>
         </Typography>
       }
     >
       <Stack spacing={2}>
-        <TextField label="نام و نام خانوادگی" fullWidth />
-        <TextField label="ایمیل" type="email" fullWidth />
-        <TextField label="شماره همراه" fullWidth />
-        <TextField select label="نوع کاربر" defaultValue="contractor" fullWidth>
-          <MenuItem value="contractor">پیمانکار</MenuItem>
-          <MenuItem value="employer">کارفرما</MenuItem>
-          <MenuItem value="company">نماینده شرکت</MenuItem>
+        <TextField label={t("auth.register.fullName")} fullWidth />
+        <TextField label={t("auth.register.email")} type="email" fullWidth />
+        <TextField label={t("auth.register.mobile")} fullWidth />
+        <TextField
+          select
+          label={t("auth.register.userType")}
+          defaultValue="contractor"
+          fullWidth
+        >
+          <MenuItem value="contractor">
+            {t("auth.register.userType.contractor")}
+          </MenuItem>
+          <MenuItem value="employer">
+            {t("auth.register.userType.employer")}
+          </MenuItem>
+          <MenuItem value="company">
+            {t("auth.register.userType.company")}
+          </MenuItem>
         </TextField>
-        <TextField label="رمز عبور" type="password" fullWidth />
-        <TextField label="تکرار رمز عبور" type="password" fullWidth />
+        <TextField
+          label={t("auth.register.password")}
+          type="password"
+          fullWidth
+        />
+        <TextField
+          label={t("auth.register.confirmPassword")}
+          type="password"
+          fullWidth
+        />
         <Button
           variant="contained"
           size="large"
@@ -42,7 +66,7 @@ export function AuthRegisterPage() {
             boxShadow: "0 14px 28px rgba(22, 58, 99, 0.18)",
           }}
         >
-          ایجاد حساب
+          {t("auth.register.submit")}
         </Button>
       </Stack>
     </AuthFormShell>

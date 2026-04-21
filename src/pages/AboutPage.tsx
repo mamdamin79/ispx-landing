@@ -1,17 +1,20 @@
 import { alpha, Box, Paper, Stack, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import { ContentPanel, PageIntro } from "../components/common";
 
 export function AboutPage() {
+  const { t } = useTranslation();
+
   return (
     <Stack spacing={2.5}>
       <PageIntro
-        eyebrow="درباره سامانه"
-        title="معرفی اهداف، ماموریت و ساختار سامانه"
-        description="این بخش می تواند به معرفی جایگاه سامانه، اهداف اجرایی، مخاطبان اصلی و نقش آن در توسعه نظام مبادلات پیمانکاری فرعی اختصاص پیدا کند."
+        eyebrow={t("about.eyebrow")}
+        title={t("about.title")}
+        description={t("about.description")}
       />
       <ContentPanel
-        title="ماموریت و چشم انداز"
-        description="در این صفحه می توانید اطلاعات رسمی درباره ماموریت سامانه، سیاست های کلی، فرآیندهای کلیدی و شرح خدمات ارائه شده به ذی نفعان را نمایش دهید."
+        title={t("about.panelTitle")}
+        description={t("about.panelDescription")}
       >
         <Box
           sx={{
@@ -21,10 +24,10 @@ export function AboutPage() {
           }}
         >
           {[
-            "شفافیت در تعاملات",
-            "تسهیل فرآیندهای اجرایی",
-            "تمرکز خدمات الکترونیکی",
-            "پشتیبانی از اعضا",
+            "about.feature.transparency",
+            "about.feature.execution",
+            "about.feature.eservices",
+            "about.feature.support",
           ].map((item) => (
             <Paper
               key={item}
@@ -37,7 +40,7 @@ export function AboutPage() {
               }}
             >
               <Typography sx={{ fontWeight: 700, color: "#16324f" }}>
-                {item}
+                {t(item)}
               </Typography>
             </Paper>
           ))}

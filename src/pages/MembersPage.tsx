@@ -1,23 +1,32 @@
 import { alpha, Box, Paper, Stack, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import { ContentPanel, PageIntro } from "../components/common";
 
 const memberHighlights = [
-  ["شرکت های پیمانکار", "دسترسی به فهرست اعضا و حوزه فعالیت"],
-  ["پروفایل های سازمانی", "نمایش اطلاعات پایه، سوابق و خدمات"],
-  ["جستجو و دسته بندی", "امکان تفکیک اعضا بر اساس تخصص و استان"],
+  [
+    "members.highlight.contractors.title",
+    "members.highlight.contractors.description",
+  ],
+  [
+    "members.highlight.profiles.title",
+    "members.highlight.profiles.description",
+  ],
+  ["members.highlight.search.title", "members.highlight.search.description"],
 ];
 
 export function MembersPage() {
+  const { t } = useTranslation();
+
   return (
     <Stack spacing={2.5}>
       <PageIntro
-        eyebrow="فهرست اعضا"
-        title="نمایش ساختارمند اعضا و فعالان سامانه"
-        description="این صفحه می تواند برای معرفی اعضا، طبقه بندی شرکت ها و دسترسی سریع به اطلاعات تکمیلی هر عضو مورد استفاده قرار گیرد."
+        eyebrow={t("members.eyebrow")}
+        title={t("members.title")}
+        description={t("members.description")}
       />
       <ContentPanel
-        title="نمای کلی اعضا"
-        description="در این بخش بعدا می توانید جدول اعضا، فیلترها، جستجو و کارت های معرفی شرکت ها را قرار دهید."
+        title={t("members.panelTitle")}
+        description={t("members.panelDescription")}
       >
         <Box
           sx={{
@@ -38,13 +47,13 @@ export function MembersPage() {
               }}
             >
               <Typography sx={{ fontWeight: 700, color: "#16324f", mb: 0.75 }}>
-                {title}
+                {t(title)}
               </Typography>
               <Typography
                 variant="body2"
                 sx={{ color: "text.secondary", lineHeight: 1.9 }}
               >
-                {description}
+                {t(description)}
               </Typography>
             </Paper>
           ))}

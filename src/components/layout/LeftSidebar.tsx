@@ -1,4 +1,5 @@
 import { alpha, Box, Button, Paper, Stack, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 const LEFT_DRAWER_WIDTH = 250;
 
@@ -7,6 +8,8 @@ type LeftSidebarProps = {
 };
 
 export function LeftSidebar({ items }: LeftSidebarProps) {
+  const { t } = useTranslation();
+
   return (
     <Box
       component="aside"
@@ -32,9 +35,11 @@ export function LeftSidebar({ items }: LeftSidebarProps) {
             color: "#fff",
           }}
         >
-          <Typography sx={{ fontWeight: 800, mb: 0.5 }}>منوی داخلی</Typography>
+          <Typography sx={{ fontWeight: 800, mb: 0.5 }}>
+            {t("layout.leftSidebar.title")}
+          </Typography>
           <Typography variant="body2" sx={{ opacity: 0.82 }}>
-            دسترسی سریع به بخش های سامانه
+            {t("layout.leftSidebar.subtitle")}
           </Typography>
         </Box>
 

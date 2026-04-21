@@ -1,10 +1,17 @@
 import { alpha, Box, Button, Paper, Stack, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import { NavLink, Outlet } from "react-router-dom";
+import { getDirection } from "../../i18n/config";
+import { useCurrentLanguage, useLocalizedPath } from "../../i18n/hooks";
 
 export function AuthLayout() {
+  const { t } = useTranslation();
+  const language = useCurrentLanguage();
+  const toLocalizedPath = useLocalizedPath();
+
   return (
     <Box
-      dir="rtl"
+      dir={getDirection(language)}
       sx={{
         minHeight: "100vh",
         display: "flex",
@@ -44,7 +51,7 @@ export function AuthLayout() {
             >
               <Box>
                 <Typography sx={{ fontWeight: 800, opacity: 0.9, mb: 1.5 }}>
-                  درگاه کاربران سامانه
+                  {t("auth.layout.badge")}
                 </Typography>
                 <Typography
                   variant="h4"
@@ -54,25 +61,23 @@ export function AuthLayout() {
                     mb: 2,
                   }}
                 >
-                  ورود و مدیریت حساب کاربری در بستر رسمی سامانه
+                  {t("auth.layout.title")}
                 </Typography>
                 <Typography
                   sx={{ color: alpha("#ffffff", 0.88), lineHeight: 2 }}
                 >
-                  برای استفاده از خدمات الکترونیکی، پیگیری درخواست ها و
-                  بروزرسانی اطلاعات عضویت، از طریق فرم های این بخش وارد حساب خود
-                  شوید یا حساب جدید ایجاد کنید.
+                  {t("auth.layout.description")}
                 </Typography>
               </Box>
 
               <Stack spacing={1.5}>
                 {[
-                  "دسترسی سریع به خدمات کاربران",
-                  "بازیابی رمز عبور و پشتیبانی حساب",
-                  "تکمیل و بروزرسانی اطلاعات عضویت",
-                ].map((item) => (
+                  "auth.layout.feature.fastAccess",
+                  "auth.layout.feature.passwordRecovery",
+                  "auth.layout.feature.profileUpdate",
+                ].map((itemKey) => (
                   <Paper
-                    key={item}
+                    key={itemKey}
                     elevation={0}
                     sx={{
                       p: 1.5,
@@ -81,7 +86,9 @@ export function AuthLayout() {
                       color: "#fff",
                     }}
                   >
-                    <Typography sx={{ fontWeight: 700 }}>{item}</Typography>
+                    <Typography sx={{ fontWeight: 700 }}>
+                      {t(itemKey)}
+                    </Typography>
                   </Paper>
                 ))}
               </Stack>
@@ -102,25 +109,25 @@ export function AuthLayout() {
                 <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
                   <Button
                     component={NavLink}
-                    to="/auth/login"
+                    to={toLocalizedPath("/auth/login")}
                     end
                     sx={authTabSx}
                   >
-                    ورود
+                    {t("auth.layout.tab.login")}
                   </Button>
                   <Button
                     component={NavLink}
-                    to="/auth/register"
+                    to={toLocalizedPath("/auth/register")}
                     sx={authTabSx}
                   >
-                    ایجاد حساب
+                    {t("auth.layout.tab.register")}
                   </Button>
                   <Button
                     component={NavLink}
-                    to="/auth/forgot-password"
+                    to={toLocalizedPath("/auth/forgot-password")}
                     sx={authTabSx}
                   >
-                    بازیابی رمز
+                    {t("auth.layout.tab.forgotPassword")}
                   </Button>
                 </Stack>
                 <Outlet />

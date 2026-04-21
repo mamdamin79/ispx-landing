@@ -7,8 +7,14 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
+import { NavLink } from "react-router-dom";
+import { useLocalizedPath } from "../../i18n/hooks";
 
 export function Hero() {
+  const { t } = useTranslation();
+  const toLocalizedPath = useLocalizedPath();
+
   return (
     <Paper
       elevation={0}
@@ -35,7 +41,7 @@ export function Hero() {
 
       <Stack spacing={2} sx={{ position: "relative", zIndex: 1 }}>
         <Chip
-          label="سامانه خدمات پیمانکاری فرعی"
+          label={t("hero.chip")}
           sx={{
             alignSelf: "flex-start",
             maxWidth: "100%",
@@ -58,8 +64,7 @@ export function Hero() {
             fontSize: { xs: "1.35rem", sm: "1.6rem", md: "2.1rem" },
           }}
         >
-          درگاه رسمی، یکپارچه و مدرن برای مدیریت تعاملات، عضویت و خدمات
-          الکترونیکی
+          {t("hero.title")}
         </Typography>
 
         <Typography
@@ -71,9 +76,7 @@ export function Hero() {
             fontSize: { xs: "0.92rem", sm: "1rem" },
           }}
         >
-          این سامانه برای ارائه خدمات رسمی، تسهیل ارتباط میان فعالان حوزه
-          پیمانکاری فرعی و ایجاد دسترسی سریع به اطلاعات، اطلاعیه ها و فرآیندهای
-          اجرایی طراحی شده است.
+          {t("hero.description")}
         </Typography>
 
         <Stack
@@ -82,6 +85,8 @@ export function Hero() {
           flexWrap="wrap"
         >
           <Button
+            component={NavLink}
+            to={toLocalizedPath("/auth/login")}
             variant="contained"
             sx={{
               width: { xs: "100%", sm: "auto" },
@@ -97,7 +102,7 @@ export function Hero() {
               },
             }}
           >
-            ورود به خدمات
+            {t("hero.primaryCta")}
           </Button>
           <Button
             variant="outlined"
@@ -116,7 +121,7 @@ export function Hero() {
               },
             }}
           >
-            مشاهده راهنما
+            {t("hero.secondaryCta")}
           </Button>
         </Stack>
       </Stack>

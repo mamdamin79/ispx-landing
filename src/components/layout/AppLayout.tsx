@@ -1,15 +1,21 @@
 import { alpha, Box } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import { Outlet } from "react-router-dom";
 import { navItems, quickLinks, sideMenu } from "../../data";
+import { getDirection } from "../../i18n/config";
+import { useCurrentLanguage } from "../../i18n/hooks";
 import { Header } from "./Header";
 import { LeftSidebar } from "./LeftSidebar";
 import { PageShell } from "./PageShell";
 import { RightSidebar } from "./RightSidebar";
 
 export function AppLayout() {
+  const { t } = useTranslation();
+  const language = useCurrentLanguage();
+
   return (
     <Box
-      dir="rtl"
+      dir={getDirection(language)}
       sx={{
         minHeight: "100vh",
         background: `
@@ -23,8 +29,10 @@ export function AppLayout() {
     >
       <Header navItems={navItems} />
       <PageShell
-        leftSidebar={<LeftSidebar items={sideMenu} />}
-        rightSidebar={<RightSidebar links={quickLinks} />}
+        leftSidebar={<LeftSidebar items={sideMenu.map((item) => t(item))} />}
+        rightSidebar={
+          <RightSidebar links={quickLinks.map((item) => t(item))} />
+        }
       >
         <Outlet />
       </PageShell>

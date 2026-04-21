@@ -8,8 +8,11 @@ import {
   Toolbar,
   Typography,
 } from "@mui/material";
-import { NavLink } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { NavLink, useLocation } from "react-router-dom";
 import type { NavItem } from "../../data";
+import { buildLocalizedPath, stripLanguagePrefix } from "../../i18n/config";
+import { useCurrentLanguage, useLocalizedPath } from "../../i18n/hooks";
 
 const LEFT_DRAWER_WIDTH = 250;
 const RIGHT_DRAWER_WIDTH = 300;
@@ -19,6 +22,13 @@ type HeaderProps = {
 };
 
 export function Header({ navItems }: HeaderProps) {
+  const { t } = useTranslation();
+  const currentLanguage = useCurrentLanguage();
+  const toLocalizedPath = useLocalizedPath();
+  const location = useLocation();
+  const nextLanguage = currentLanguage === "fa" ? "en" : "fa";
+  const currentPathWithoutLanguage = stripLanguagePrefix(location.pathname);
+
   return (
     <AppBar
       position="sticky"
@@ -61,7 +71,7 @@ export function Header({ navItems }: HeaderProps) {
             order: { xs: 1, md: 1 },
           }}
         >
-          نشان سامانه
+          {t("header.logo")}
         </Paper>
 
         <Box
@@ -88,7 +98,7 @@ export function Header({ navItems }: HeaderProps) {
               lineHeight: 1.7,
             }}
           >
-            برنامه توسعه نظام مبادلات پیمانکاری فرعی ایران
+            {t("header.title")}
           </Typography>
 
           <Stack
@@ -104,7 +114,7 @@ export function Header({ navItems }: HeaderProps) {
               <Button
                 key={item.path}
                 component={NavLink}
-                to={item.path}
+                to={toLocalizedPath(item.path)}
                 end={item.path === "/"}
                 size="small"
                 sx={{
@@ -128,7 +138,7 @@ export function Header({ navItems }: HeaderProps) {
                   },
                 }}
               >
-                {item.label}
+                {t(item.labelKey)}
               </Button>
             ))}
           </Stack>
@@ -145,7 +155,7 @@ export function Header({ navItems }: HeaderProps) {
         >
           <Button
             component={NavLink}
-            to="/auth/login"
+            to={toLocalizedPath("/auth/login")}
             variant="contained"
             sx={{
               width: { xs: "100%", sm: "auto" },
@@ -163,7 +173,22 @@ export function Header({ navItems }: HeaderProps) {
               },
             }}
           >
-            ورود
+            {t("header.login")}
+          </Button>
+          <Button
+            component={NavLink}
+            to={buildLocalizedPath(nextLanguage, currentPathWithoutLanguage)}
+            variant="outlined"
+            sx={{
+              ml: 1,
+              borderRadius: 999,
+              minWidth: 72,
+              borderColor: "#163a63",
+              color: "#163a63",
+              fontWeight: 800,
+            }}
+          >
+            {nextLanguage === "fa" ? t("language.fa") : t("language.en")}
           </Button>
         </Box>
       </Toolbar>

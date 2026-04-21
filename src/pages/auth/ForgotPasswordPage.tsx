@@ -1,31 +1,36 @@
 import { Alert, Button, Stack, TextField, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import { Link as RouterLink } from "react-router-dom";
 import { AuthFormShell, AuthTextLink } from "../../components/auth";
+import { useLocalizedPath } from "../../i18n/hooks";
 
 export function ForgotPasswordPage() {
+  const { t } = useTranslation();
+  const toLocalizedPath = useLocalizedPath();
+
   return (
     <AuthFormShell
-      title="بازیابی رمز عبور"
-      description="ایمیل یا شماره موبایل ثبت شده خود را وارد کنید تا دستورالعمل بازیابی رمز عبور برای شما ارسال شود."
+      title={t("auth.forgot.title")}
+      description={t("auth.forgot.description")}
       footer={
         <Typography sx={{ color: "text.secondary", textAlign: "center" }}>
-          رمز عبور خود را به خاطر آوردید؟{" "}
+          {t("auth.forgot.remembered")}{" "}
           <AuthTextLink
             component={RouterLink}
-            to="/auth/login"
+            to={toLocalizedPath("/auth/login")}
             underline="hover"
             sx={{ color: "#2563a6", fontWeight: 700 }}
           >
-            بازگشت به ورود
+            {t("auth.forgot.backToLogin")}
           </AuthTextLink>
         </Typography>
       }
     >
       <Stack spacing={2}>
         <Alert severity="info" sx={{ borderRadius: 3 }}>
-          این نسخه به صورت MVP است و فعلا فقط نمای فرم و مسیرها را آماده می کند.
+          {t("auth.forgot.info")}
         </Alert>
-        <TextField label="ایمیل یا شماره همراه" fullWidth />
+        <TextField label={t("auth.forgot.emailOrMobile")} fullWidth />
         <Button
           variant="contained"
           size="large"
@@ -36,7 +41,7 @@ export function ForgotPasswordPage() {
             boxShadow: "0 14px 28px rgba(22, 58, 99, 0.18)",
           }}
         >
-          ارسال لینک بازیابی
+          {t("auth.forgot.submit")}
         </Button>
       </Stack>
     </AuthFormShell>

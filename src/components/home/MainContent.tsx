@@ -1,6 +1,9 @@
 import { alpha, Box, Paper, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 export function MainContent() {
+  const { t } = useTranslation();
+
   return (
     <Paper
       elevation={0}
@@ -19,7 +22,7 @@ export function MainContent() {
         }}
       >
         <Typography sx={{ fontWeight: 800, color: "#16324f" }}>
-          محتوای اصلی
+          {t("home.main.title")}
         </Typography>
       </Box>
 
@@ -28,8 +31,7 @@ export function MainContent() {
           variant="body1"
           sx={{ color: "text.secondary", lineHeight: 2, mb: 2.5 }}
         >
-          این بخش می تواند برای نمایش اخبار رسمی، گزارش ها، فهرست خدمات، وضعیت
-          درخواست ها و سایر محتوای کلیدی سامانه مورد استفاده قرار گیرد.
+          {t("home.main.description")}
         </Typography>
 
         <Box
@@ -45,11 +47,10 @@ export function MainContent() {
             variant="h6"
             sx={{ fontWeight: 700, color: "#16324f", mb: 1 }}
           >
-            فضای نمایش محتوا
+            {t("home.main.boxTitle")}
           </Typography>
           <Typography color="text.secondary" sx={{ lineHeight: 2 }}>
-            در این بخش می توانید جدول ها، اخبار، کارت های آماری، وضعیت کاربران،
-            فرم ها یا داشبوردهای اجرایی را قرار دهید.
+            {t("home.main.boxDescription")}
           </Typography>
         </Box>
       </Box>

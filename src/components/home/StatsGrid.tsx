@@ -1,4 +1,5 @@
 import { alpha, Paper, Stack, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import type { StatItem } from "../../data/siteData";
 
 type StatsGridProps = {
@@ -6,11 +7,13 @@ type StatsGridProps = {
 };
 
 export function StatsGrid({ items }: StatsGridProps) {
+  const { t } = useTranslation();
+
   return (
     <Stack direction={{ xs: "column", md: "row" }} spacing={2}>
       {items.map((item) => (
         <Paper
-          key={item.label}
+          key={item.labelKey}
           elevation={0}
           sx={{
             flex: 1,
@@ -30,7 +33,7 @@ export function StatsGrid({ items }: StatsGridProps) {
           >
             {item.value}
           </Typography>
-          <Typography color="text.secondary">{item.label}</Typography>
+          <Typography color="text.secondary">{t(item.labelKey)}</Typography>
         </Paper>
       ))}
     </Stack>

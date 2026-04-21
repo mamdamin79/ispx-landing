@@ -1,17 +1,20 @@
 import { alpha, Box, Paper, Stack, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import { ContentPanel, PageIntro } from "../components/common";
 
 export function ContactPage() {
+  const { t } = useTranslation();
+
   return (
     <Stack spacing={2.5}>
       <PageIntro
-        eyebrow="ارتباط با ما"
-        title="اطلاعات تماس و مسیرهای پشتیبانی"
-        description="این صفحه می تواند برای نمایش اطلاعات تماس، فرم ارتباط با پشتیبانی، ساعات پاسخگویی و سایر راه های ارتباطی استفاده شود."
+        eyebrow={t("contact.eyebrow")}
+        title={t("contact.title")}
+        description={t("contact.description")}
       />
       <ContentPanel
-        title="راه های ارتباطی"
-        description="در این بخش می توانید نشانی، شماره تماس، پست الکترونیکی و فرم ثبت درخواست را قرار دهید."
+        title={t("contact.panelTitle")}
+        description={t("contact.panelDescription")}
       >
         <Box
           sx={{
@@ -21,10 +24,10 @@ export function ContactPage() {
           }}
         >
           {[
-            ["شماره تماس", "۰۲۱-۱۲۳۴۵۶۷۸"],
-            ["پست الکترونیکی", "info@example.com"],
-            ["نشانی", "تهران، خیابان نمونه، پلاک ۱۲"],
-            ["ساعات پاسخگویی", "شنبه تا چهارشنبه، ۸ تا ۱۶"],
+            ["contact.info.phone.title", "contact.info.phone.value"],
+            ["contact.info.email.title", "contact.info.email.value"],
+            ["contact.info.address.title", "contact.info.address.value"],
+            ["contact.info.hours.title", "contact.info.hours.value"],
           ].map(([title, value]) => (
             <Paper
               key={title}
@@ -37,13 +40,13 @@ export function ContactPage() {
               }}
             >
               <Typography sx={{ fontWeight: 700, color: "#16324f", mb: 0.75 }}>
-                {title}
+                {t(title)}
               </Typography>
               <Typography
                 variant="body2"
                 sx={{ color: "text.secondary", lineHeight: 1.9 }}
               >
-                {value}
+                {t(value)}
               </Typography>
             </Paper>
           ))}

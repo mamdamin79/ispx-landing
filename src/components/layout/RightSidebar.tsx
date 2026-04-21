@@ -1,4 +1,5 @@
 import { alpha, Box, Paper, Stack, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 const RIGHT_DRAWER_WIDTH = 300;
 
@@ -7,6 +8,8 @@ type RightSidebarProps = {
 };
 
 export function RightSidebar({ links }: RightSidebarProps) {
+  const { t } = useTranslation();
+
   return (
     <Box
       component="aside"
@@ -33,13 +36,13 @@ export function RightSidebar({ links }: RightSidebarProps) {
             }}
           >
             <Typography sx={{ fontWeight: 800, color: "#16324f" }}>
-              دسترسی سریع
+              {t("layout.rightSidebar.title")}
             </Typography>
             <Typography
               variant="body2"
               sx={{ color: "text.secondary", mt: 0.5 }}
             >
-              لینک های مهم و کاربردی
+              {t("layout.rightSidebar.subtitle")}
             </Typography>
           </Box>
 
@@ -96,14 +99,13 @@ export function RightSidebar({ links }: RightSidebarProps) {
           }}
         >
           <Typography sx={{ fontWeight: 800, color: "#16324f", mb: 1 }}>
-            اطلاعیه
+            {t("layout.notice.title")}
           </Typography>
           <Typography
             variant="body2"
             sx={{ lineHeight: 2, color: "text.secondary" }}
           >
-            آخرین اخبار، تغییرات فرآیندها و زمان بندی های رسمی می تواند در این
-            بخش نمایش داده شود.
+            {t("layout.notice.body")}
           </Typography>
         </Paper>
       </Stack>

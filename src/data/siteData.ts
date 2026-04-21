@@ -1,38 +1,38 @@
 export type NavItem = {
-  label: string;
+  labelKey: string;
   path: string;
 };
 
 export type StatItem = {
   value: string;
-  label: string;
+  labelKey: string;
 };
 
 export const navItems: NavItem[] = [
-  { label: "صفحه اصلی", path: "/" },
-  { label: "درباره سامانه", path: "/about" },
-  { label: "فهرست اعضا", path: "/members" },
-  { label: "پرسش های متداول", path: "/faq" },
-  { label: "ارتباط با ما", path: "/contact" },
+  { labelKey: "nav.home", path: "/" },
+  { labelKey: "nav.about", path: "/about" },
+  { labelKey: "nav.members", path: "/members" },
+  { labelKey: "nav.faq", path: "/faq" },
+  { labelKey: "nav.contact", path: "/contact" },
 ];
 
 export const sideMenu = [
-  "معرفی سامانه",
-  "خدمات الکترونیکی",
-  "فرآیند عضویت",
-  "اطلاعیه ها",
-  "اسناد و مقررات",
+  "sideMenu.intro",
+  "sideMenu.eServices",
+  "sideMenu.membershipProcess",
+  "sideMenu.notices",
+  "sideMenu.regulations",
 ];
 
 export const quickLinks = [
-  "راهنمای ثبت نام",
-  "آخرین اطلاعیه ها",
-  "مستندات",
-  "فرصت های همکاری",
+  "quickLinks.registrationGuide",
+  "quickLinks.latestNotices",
+  "quickLinks.docs",
+  "quickLinks.opportunities",
 ];
 
 export const stats: StatItem[] = [
-  { value: "۲۴۵+", label: "شرکت عضو" },
-  { value: "۵۸", label: "پروژه فعال" },
-  { value: "۹۲%", label: "رضایت کاربران" },
+  { value: "245+", labelKey: "stats.members" },
+  { value: "58", labelKey: "stats.projects" },
+  { value: "92%", labelKey: "stats.satisfaction" },
 ];
