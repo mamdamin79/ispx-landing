@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 type ContentPanelProps = {
   title: string;
-  description: string;
+  description?: string;
   children?: ReactNode;
 };
 
