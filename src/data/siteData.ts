@@ -15,6 +15,11 @@ export type NewsItem = {
   hasVisual: boolean;
 };
 
+export type FaqItem = {
+  questionKey: string;
+  answerKey: string;
+};
+
 export const navItems: NavItem[] = [
   { labelKey: "nav.home", path: "/" },
   { labelKey: "nav.about", path: "/about" },
@@ -62,4 +67,51 @@ export const stats: StatItem[] = [
   { value: "245+", labelKey: "stats.members" },
   { value: "58", labelKey: "stats.projects" },
   { value: "92%", labelKey: "stats.satisfaction" },
+];
+
+export const faqItems: FaqItem[] = [
+  {
+    questionKey: "faq.item.1.question",
+    answerKey: "faq.item.1.answer",
+  },
+  {
+    questionKey: "faq.item.2.question",
+    answerKey: "faq.item.2.answer",
+  },
+  {
+    questionKey: "faq.item.3.question",
+    answerKey: "faq.item.3.answer",
+  },
+  {
+    questionKey: "faq.item.4.question",
+    answerKey: "faq.item.4.answer",
+  },
+  {
+    questionKey: "faq.item.5.question",
+    answerKey: "faq.item.5.answer",
+  },
+  {
+    questionKey: "faq.item.6.question",
+    answerKey: "faq.item.6.answer",
+  },
+  {
+    questionKey: "faq.item.7.question",
+    answerKey: "faq.item.7.answer",
+  },
+  {
+    questionKey: "faq.item.8.question",
+    answerKey: "faq.item.8.answer",
+  },
+  {
+    questionKey: "faq.item.9.question",
+    answerKey: "faq.item.9.answer",
+  },
+  {
+    questionKey: "faq.item.10.question",
+    answerKey: "faq.item.10.answer",
+  },
+  {
+    questionKey: "faq.item.11.question",
+    answerKey: "faq.item.11.answer",
+  },
 ];
