@@ -1,7 +1,7 @@
 import { alpha, Box } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import { Outlet } from "react-router-dom";
-import { navItems, quickLinks, sideMenu } from "../../data";
+import { navItems, newsItems, sideMenu, sponsorKeys } from "../../data";
 import { getDirection } from "../../i18n/config";
 import { useCurrentLanguage } from "../../i18n/hooks";
 import { Header } from "./Header";
@@ -31,7 +31,7 @@ export function AppLayout() {
       <PageShell
         leftSidebar={<LeftSidebar items={sideMenu.map((item) => t(item))} />}
         rightSidebar={
-          <RightSidebar links={quickLinks.map((item) => t(item))} />
+          <RightSidebar newsItems={newsItems} sponsorKeys={sponsorKeys} />
         }
       >
         <Outlet />

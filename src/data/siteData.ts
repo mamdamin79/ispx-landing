@@ -8,6 +8,13 @@ export type StatItem = {
   labelKey: string;
 };
 
+export type NewsItem = {
+  typeKey: string;
+  titleKey: string;
+  dateKey: string;
+  hasVisual: boolean;
+};
+
 export const navItems: NavItem[] = [
   { labelKey: "nav.home", path: "/" },
   { labelKey: "nav.about", path: "/about" },
@@ -24,11 +31,31 @@ export const sideMenu = [
   "sideMenu.regulations",
 ];
 
-export const quickLinks = [
-  "quickLinks.registrationGuide",
-  "quickLinks.latestNotices",
-  "quickLinks.docs",
-  "quickLinks.opportunities",
+export const newsItems: NewsItem[] = [
+  {
+    typeKey: "layout.news.item.1.type",
+    titleKey: "layout.news.item.1.title",
+    dateKey: "layout.news.item.1.date",
+    hasVisual: true,
+  },
+  {
+    typeKey: "layout.news.item.2.type",
+    titleKey: "layout.news.item.2.title",
+    dateKey: "layout.news.item.2.date",
+    hasVisual: false,
+  },
+  {
+    typeKey: "layout.news.item.3.type",
+    titleKey: "layout.news.item.3.title",
+    dateKey: "layout.news.item.3.date",
+    hasVisual: true,
+  },
+];
+
+export const sponsorKeys = [
+  "layout.notice.sponsor.1",
+  "layout.notice.sponsor.2",
+  "layout.notice.sponsor.3",
 ];
 
 export const stats: StatItem[] = [
