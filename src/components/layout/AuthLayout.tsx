@@ -1,0 +1,149 @@
+import { alpha, Box, Button, Paper, Stack, Typography } from "@mui/material";
+import { NavLink, Outlet } from "react-router-dom";
+
+export function AuthLayout() {
+  return (
+    <Box
+      dir="rtl"
+      sx={{
+        minHeight: "100vh",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        px: 2,
+        py: 4,
+        background: `
+          radial-gradient(circle at top right, ${alpha(
+            "#1d4ed8",
+            0.12
+          )}, transparent 24%),
+          linear-gradient(180deg, #f4f7fb 0%, #ebf1f7 100%)
+        `,
+      }}
+    >
+      <Box sx={{ width: "100%", maxWidth: 1100 }}>
+        <Stack
+          direction={{ xs: "column", md: "row" }}
+          spacing={2.5}
+          alignItems="stretch"
+        >
+          <Paper
+            elevation={0}
+            sx={{
+              flex: { md: 0.95 },
+              p: { xs: 2.5, md: 4 },
+              borderRadius: 6,
+              color: "#fff",
+              background: "linear-gradient(135deg, #163a63 0%, #2563a6 100%)",
+              boxShadow: "0 24px 50px rgba(22, 58, 99, 0.22)",
+            }}
+          >
+            <Stack
+              spacing={2.5}
+              sx={{ height: "100%", justifyContent: "space-between" }}
+            >
+              <Box>
+                <Typography sx={{ fontWeight: 800, opacity: 0.9, mb: 1.5 }}>
+                  درگاه کاربران سامانه
+                </Typography>
+                <Typography
+                  variant="h4"
+                  sx={{
+                    fontSize: { xs: "1.6rem", md: "2.15rem" },
+                    lineHeight: 1.6,
+                    mb: 2,
+                  }}
+                >
+                  ورود و مدیریت حساب کاربری در بستر رسمی سامانه
+                </Typography>
+                <Typography
+                  sx={{ color: alpha("#ffffff", 0.88), lineHeight: 2 }}
+                >
+                  برای استفاده از خدمات الکترونیکی، پیگیری درخواست ها و
+                  بروزرسانی اطلاعات عضویت، از طریق فرم های این بخش وارد حساب خود
+                  شوید یا حساب جدید ایجاد کنید.
+                </Typography>
+              </Box>
+
+              <Stack spacing={1.5}>
+                {[
+                  "دسترسی سریع به خدمات کاربران",
+                  "بازیابی رمز عبور و پشتیبانی حساب",
+                  "تکمیل و بروزرسانی اطلاعات عضویت",
+                ].map((item) => (
+                  <Paper
+                    key={item}
+                    elevation={0}
+                    sx={{
+                      p: 1.5,
+                      borderRadius: 3,
+                      bgcolor: alpha("#ffffff", 0.14),
+                      color: "#fff",
+                    }}
+                  >
+                    <Typography sx={{ fontWeight: 700 }}>{item}</Typography>
+                  </Paper>
+                ))}
+              </Stack>
+            </Stack>
+          </Paper>
+
+          <Box sx={{ flex: 1.05 }}>
+            <Paper
+              elevation={0}
+              sx={{
+                p: { xs: 2, sm: 2.5, md: 3 },
+                borderRadius: 6,
+                bgcolor: alpha("#ffffff", 0.97),
+                boxShadow: "0 22px 44px rgba(15, 23, 42, 0.08)",
+              }}
+            >
+              <Stack spacing={2.5}>
+                <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
+                  <Button
+                    component={NavLink}
+                    to="/auth/login"
+                    end
+                    sx={authTabSx}
+                  >
+                    ورود
+                  </Button>
+                  <Button
+                    component={NavLink}
+                    to="/auth/register"
+                    sx={authTabSx}
+                  >
+                    ایجاد حساب
+                  </Button>
+                  <Button
+                    component={NavLink}
+                    to="/auth/forgot-password"
+                    sx={authTabSx}
+                  >
+                    بازیابی رمز
+                  </Button>
+                </Stack>
+                <Outlet />
+              </Stack>
+            </Paper>
+          </Box>
+        </Stack>
+      </Box>
+    </Box>
+  );
+}
+
+const authTabSx = {
+  minWidth: 0,
+  borderRadius: 999,
+  px: 2.2,
+  py: 0.9,
+  color: "#475569",
+  bgcolor: alpha("#f8fafc", 0.95),
+  boxShadow: "0 8px 20px rgba(15, 23, 42, 0.06)",
+  "&.active": {
+    color: "#fff",
+    bgcolor: "#163a63",
+    boxShadow: "0 12px 26px rgba(22, 58, 99, 0.18)",
+  },
+};

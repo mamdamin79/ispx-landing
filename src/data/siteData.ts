@@ -12,7 +12,6 @@ export const navItems: NavItem[] = [
   { label: "صفحه اصلی", path: "/" },
   { label: "درباره سامانه", path: "/about" },
   { label: "فهرست اعضا", path: "/members" },
-  { label: "ثبت نام", path: "/register" },
   { label: "پرسش های متداول", path: "/faq" },
   { label: "ارتباط با ما", path: "/contact" },
 ];

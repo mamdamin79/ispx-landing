@@ -15,6 +15,47 @@ export const theme = createTheme({
     },
   },
   components: {
+    MuiInputBase: {
+      styleOverrides: {
+        root: {
+          direction: "rtl",
+        },
+        input: {
+          direction: "rtl",
+          textAlign: "right",
+          "&::placeholder": {
+            direction: "rtl",
+            textAlign: "right",
+            opacity: 1,
+          },
+        },
+      },
+    },
+    MuiOutlinedInput: {
+      styleOverrides: {
+        input: {
+          textAlign: "right",
+        },
+      },
+    },
+    MuiInputLabel: {
+      styleOverrides: {
+        root: {
+          right: 28,
+          left: "auto",
+          transformOrigin: "top right",
+        },
+      },
+    },
+    MuiFormHelperText: {
+      styleOverrides: {
+        root: {
+          textAlign: "right",
+          marginRight: 0,
+          marginLeft: 0,
+        },
+      },
+    },
     MuiCssBaseline: {
       styleOverrides: {
         "@font-face": [

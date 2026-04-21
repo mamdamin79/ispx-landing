@@ -144,6 +144,8 @@ export function Header({ navItems }: HeaderProps) {
           }}
         >
           <Button
+            component={NavLink}
+            to="/auth/login"
             variant="contained"
             sx={{
               width: { xs: "100%", sm: "auto" },
