@@ -159,5 +159,15 @@
   "sideMenu.availableServices": "خدمات قابل ارائه",
   "sideMenu.smeSupportPrograms": "برنامه های حمایتی SME ها",
   "sideMenu.successStories": "تجارب موفق",
-  "sideMenu.resourceArchive": "آرشیو منابع"
+  "sideMenu.resourceArchive": "آرشیو منابع",
+  "members.loading": "در حال دریافت فهرست اعضا...",
+  "members.error": "دریافت اطلاعات اعضا با خطا مواجه شد.",
+  "members.empty": "هیچ عضوی برای نمایش پیدا نشد.",
+  "members.resultsCount": "{{count}} عضو یافت شد",
+  "members.pageStatus": "صفحه {{page}} از {{totalPages}}",
+  "members.field.nationalIdentifier": "شناسه ملی",
+  "members.field.city": "شهر",
+  "members.field.registrationNumber": "شماره ثبت",
+  "members.field.mainProducts": "محصولات اصلی",
+  "members.noProducts": "محصولی ثبت نشده است"
 }

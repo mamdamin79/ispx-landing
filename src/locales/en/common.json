@@ -159,5 +159,15 @@
   "sideMenu.availableServices": "Available Services",
   "sideMenu.smeSupportPrograms": "SME Support Programs",
   "sideMenu.successStories": "Success Stories",
-  "sideMenu.resourceArchive": "Resource Archive"
+  "sideMenu.resourceArchive": "Resource Archive",
+  "members.loading": "Loading members list...",
+  "members.error": "Unable to load members data.",
+  "members.empty": "No members were found.",
+  "members.resultsCount": "{{count}} members found",
+  "members.pageStatus": "Page {{page}} of {{totalPages}}",
+  "members.field.nationalIdentifier": "National ID",
+  "members.field.city": "City",
+  "members.field.registrationNumber": "Registration No.",
+  "members.field.mainProducts": "Main products",
+  "members.noProducts": "No products registered"
 }
