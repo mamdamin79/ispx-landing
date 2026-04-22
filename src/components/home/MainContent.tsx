@@ -1,7 +1,19 @@
 import { alpha, Box, Paper, Typography } from "@mui/material";
 import { useTranslation } from "react-i18next";
 
-export function MainContent() {
+type MainContentProps = {
+  titleKey: string;
+  descriptionKey: string;
+  boxTitleKey: string;
+  boxDescriptionKey: string;
+};
+
+export function MainContent({
+  titleKey,
+  descriptionKey,
+  boxTitleKey,
+  boxDescriptionKey,
+}: MainContentProps) {
   const { t } = useTranslation();
 
   return (
@@ -22,7 +34,7 @@ export function MainContent() {
         }}
       >
         <Typography sx={{ fontWeight: 800, color: "#16324f" }}>
-          {t("home.main.title")}
+          {t(titleKey)}
         </Typography>
       </Box>
 
@@ -31,7 +43,7 @@ export function MainContent() {
           variant="body1"
           sx={{ color: "text.secondary", lineHeight: 2, mb: 2.5 }}
         >
-          {t("home.main.description")}
+          {t(descriptionKey)}
         </Typography>
 
         <Box
@@ -47,10 +59,13 @@ export function MainContent() {
             variant="h6"
             sx={{ fontWeight: 700, color: "#16324f", mb: 1 }}
           >
-            {t("home.main.boxTitle")}
+            {t(boxTitleKey)}
           </Typography>
-          <Typography color="text.secondary" sx={{ lineHeight: 2 }}>
-            {t("home.main.boxDescription")}
+          <Typography
+            color="text.secondary"
+            sx={{ lineHeight: 2, whiteSpace: "pre-line" }}
+          >
+            {t(boxDescriptionKey)}
           </Typography>
         </Box>
       </Box>

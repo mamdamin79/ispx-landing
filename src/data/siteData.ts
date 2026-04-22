@@ -25,6 +25,15 @@ export type AboutInfoSection = {
   icon: "organization" | "strategy" | "focus" | "audience";
 };
 
+export type HomeSection = {
+  id: string;
+  labelKey: string;
+  titleKey: string;
+  descriptionKey: string;
+  boxTitleKey: string;
+  boxDescriptionKey: string;
+};
+
 export const navItems: NavItem[] = [
   { labelKey: "nav.home", path: "/" },
   { labelKey: "nav.about", path: "/about" },
@@ -41,6 +50,65 @@ export const sideMenu = [
   "sideMenu.smeSupportPrograms",
   "sideMenu.successStories",
   "sideMenu.resourceArchive",
+];
+
+export const homeSections: HomeSection[] = [
+  {
+    id: "target-sectors",
+    labelKey: "sideMenu.targetSectors",
+    titleKey: "home.section.targetSectors.title",
+    descriptionKey: "home.section.targetSectors.description",
+    boxTitleKey: "home.section.targetSectors.boxTitle",
+    boxDescriptionKey: "home.section.targetSectors.boxDescription",
+  },
+  {
+    id: "supply-chains",
+    labelKey: "sideMenu.supplyChains",
+    titleKey: "home.section.supplyChains.title",
+    descriptionKey: "home.section.supplyChains.description",
+    boxTitleKey: "home.section.supplyChains.boxTitle",
+    boxDescriptionKey: "home.section.supplyChains.boxDescription",
+  },
+  {
+    id: "development-roadmap",
+    labelKey: "sideMenu.developmentRoadmap",
+    titleKey: "home.section.developmentRoadmap.title",
+    descriptionKey: "home.section.developmentRoadmap.description",
+    boxTitleKey: "home.section.developmentRoadmap.boxTitle",
+    boxDescriptionKey: "home.section.developmentRoadmap.boxDescription",
+  },
+  {
+    id: "available-services",
+    labelKey: "sideMenu.availableServices",
+    titleKey: "home.section.availableServices.title",
+    descriptionKey: "home.section.availableServices.description",
+    boxTitleKey: "home.section.availableServices.boxTitle",
+    boxDescriptionKey: "home.section.availableServices.boxDescription",
+  },
+  {
+    id: "sme-support-programs",
+    labelKey: "sideMenu.smeSupportPrograms",
+    titleKey: "home.section.smeSupportPrograms.title",
+    descriptionKey: "home.section.smeSupportPrograms.description",
+    boxTitleKey: "home.section.smeSupportPrograms.boxTitle",
+    boxDescriptionKey: "home.section.smeSupportPrograms.boxDescription",
+  },
+  {
+    id: "success-stories",
+    labelKey: "sideMenu.successStories",
+    titleKey: "home.section.successStories.title",
+    descriptionKey: "home.section.successStories.description",
+    boxTitleKey: "home.section.successStories.boxTitle",
+    boxDescriptionKey: "home.section.successStories.boxDescription",
+  },
+  {
+    id: "resource-archive",
+    labelKey: "sideMenu.resourceArchive",
+    titleKey: "home.section.resourceArchive.title",
+    descriptionKey: "home.section.resourceArchive.description",
+    boxTitleKey: "home.section.resourceArchive.boxTitle",
+    boxDescriptionKey: "home.section.resourceArchive.boxDescription",
+  },
 ];
 
 export const newsItems: NewsItem[] = [

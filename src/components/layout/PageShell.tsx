@@ -2,7 +2,7 @@ import { Box } from "@mui/material";
 import type { ReactNode } from "react";
 
 type PageShellProps = {
-  leftSidebar: ReactNode;
+  leftSidebar?: ReactNode;
   rightSidebar: ReactNode;
   children: ReactNode;
 };
