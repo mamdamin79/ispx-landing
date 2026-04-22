@@ -82,7 +82,7 @@ export function Hero() {
         <Stack
           direction={{ xs: "column", sm: "row" }}
           spacing={1.5}
-          flexWrap="wrap"
+          sx={{ flexWrap: "wrap" }}
         >
           <Button
             component={NavLink}

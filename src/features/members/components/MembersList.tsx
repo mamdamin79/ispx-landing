@@ -4,7 +4,6 @@ import {
   Box,
   Chip,
   CircularProgress,
-  InputAdornment,
   Pagination,
   Paper,
   Stack,
@@ -56,7 +55,7 @@ export function MembersList({
 
   if (isLoading && !data) {
     return (
-      <Stack alignItems="center" spacing={1.5} sx={{ py: 5 }}>
+      <Stack spacing={1.5} sx={{ py: 5, alignItems: "center" }}>
         <CircularProgress size={34} sx={{ color: "#163a63" }} />
         <Typography sx={{ color: "text.secondary" }}>
           {t("members.loading")}
@@ -77,19 +76,12 @@ export function MembersList({
     return (
       <Stack spacing={2}>
         <TextField
+          label={t("members.field.companyName")}
           value={searchTerm}
           onChange={(event) => onSearchChange(event.target.value)}
           placeholder={t("members.searchPlaceholder")}
+          size="small"
           fullWidth
-          InputProps={{
-            startAdornment: (
-              <InputAdornment position="start">
-                <Typography sx={{ color: "#64748b", fontSize: "1rem" }}>
-                  ⌕
-                </Typography>
-              </InputAdornment>
-            ),
-          }}
         />
         <Alert severity="info" sx={{ borderRadius: 3 }}>
           {searchTerm.trim() ? t("members.searchEmpty") : t("members.empty")}
@@ -101,27 +93,11 @@ export function MembersList({
   return (
     <Stack spacing={2}>
       <TextField
+        label={t("members.field.companyName")}
         value={searchTerm}
         onChange={(event) => onSearchChange(event.target.value)}
-        placeholder={t("members.searchPlaceholder")}
-        size="small"
+        size="medium"
         fullWidth
-        sx={{
-          "& .MuiOutlinedInput-root": {
-            borderRadius: 999,
-            bgcolor: alpha("#ffffff", 0.88),
-            boxShadow: "0 10px 24px rgba(15, 23, 42, 0.06)",
-          },
-        }}
-        InputProps={{
-          startAdornment: (
-            <InputAdornment position="start">
-              <Typography sx={{ color: "#64748b", fontSize: "1rem" }}>
-                ⌕
-              </Typography>
-            </InputAdornment>
-          ),
-        }}
       />
 
       <Paper
@@ -228,7 +204,7 @@ export function MembersList({
                           direction="row"
                           spacing={0.8}
                           useFlexGap
-                          flexWrap="wrap"
+                          sx={{ flexWrap: "wrap" }}
                         >
                           {products.slice(0, 4).map((product) => (
                             <Chip

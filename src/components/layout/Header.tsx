@@ -108,10 +108,13 @@ export function Header({ navItems }: HeaderProps) {
             direction="row"
             spacing={{ xs: 0.8, sm: 1 }}
             useFlexGap
-            flexWrap="wrap"
-            justifyContent="center"
-            alignItems="center"
-            sx={{ width: "100%", maxWidth: 760 }}
+            sx={{
+              width: "100%",
+              maxWidth: 760,
+              flexWrap: "wrap",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
           >
             {navItems.map((item) => (
               <Button

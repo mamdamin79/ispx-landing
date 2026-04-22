@@ -32,7 +32,7 @@ export function AuthLayout() {
         <Stack
           direction={{ xs: "column", md: "row" }}
           spacing={2.5}
-          alignItems="stretch"
+          sx={{ alignItems: "stretch" }}
         >
           <Paper
             elevation={0}
@@ -106,7 +106,12 @@ export function AuthLayout() {
               }}
             >
               <Stack spacing={2.5}>
-                <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
+                <Stack
+                  direction="row"
+                  spacing={1}
+                  useFlexGap
+                  sx={{ flexWrap: "wrap" }}
+                >
                   <Button
                     component={NavLink}
                     to={toLocalizedPath("/auth/login")}
