@@ -6,7 +6,6 @@ import {
   Paper,
   Stack,
   Toolbar,
-  Typography,
 } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import { NavLink, useLocation } from "react-router-dom";
@@ -15,7 +14,6 @@ import { buildLocalizedPath, stripLanguagePrefix } from "../../i18n/config";
 import { useCurrentLanguage, useLocalizedPath } from "../../i18n/hooks";
 
 const LEFT_DRAWER_WIDTH = 250;
-const RIGHT_DRAWER_WIDTH = 300;
 
 type HeaderProps = {
   navItems: NavItem[];
@@ -52,12 +50,14 @@ export function Header({ navItems }: HeaderProps) {
         }}
       >
         <Paper
+          component={NavLink}
+          to={toLocalizedPath("/")}
           elevation={0}
           sx={{
-            width: { xs: "100%", md: RIGHT_DRAWER_WIDTH },
-            maxWidth: { md: RIGHT_DRAWER_WIDTH },
+            width: { xs: "100%", md: LEFT_DRAWER_WIDTH },
+            maxWidth: { md: LEFT_DRAWER_WIDTH },
             height: { xs: 52, sm: 56, md: 58 },
-            px: 2.5,
+            px: 2,
             borderRadius: 3.5,
             display: "flex",
             alignItems: "center",
@@ -69,9 +69,27 @@ export function Header({ navItems }: HeaderProps) {
             flexShrink: 0,
             boxShadow: "0 18px 36px rgba(22, 58, 99, 0.24)",
             order: { xs: 1, md: 1 },
+            textDecoration: "none",
+            transition: "transform 160ms ease, box-shadow 160ms ease",
+            "&:hover": {
+              transform: "translateY(-1px)",
+              boxShadow: "0 20px 40px rgba(22, 58, 99, 0.28)",
+            },
           }}
         >
-          {t("header.logo")}
+          <Box
+            component="img"
+            src="/images/DISPX.svg"
+            alt={t("header.logo")}
+            sx={{
+              width: "100%",
+              maxWidth: 190,
+              height: "auto",
+              maxHeight: { xs: 30, sm: 34, md: 36 },
+              objectFit: "contain",
+              display: "block",
+            }}
+          />
         </Paper>
 
         <Box
@@ -86,21 +104,6 @@ export function Header({ navItems }: HeaderProps) {
             order: { xs: 3, md: 2 },
           }}
         >
-          <Typography
-            variant="h6"
-            sx={{
-              fontWeight: 800,
-              color: "#16324f",
-              mb: { xs: 1, md: 1.5 },
-              px: { xs: 1, sm: 2 },
-              textAlign: "center",
-              fontSize: { xs: "1rem", sm: "1.1rem", md: "1.25rem" },
-              lineHeight: 1.7,
-            }}
-          >
-            {t("header.title")}
-          </Typography>
-
           <Stack
             direction="row"
             spacing={{ xs: 0.8, sm: 1 }}
@@ -148,48 +151,73 @@ export function Header({ navItems }: HeaderProps) {
           sx={{
             width: { xs: "100%", md: LEFT_DRAWER_WIDTH },
             display: "flex",
-            justifyContent: "center",
+            justifyContent: { xs: "stretch", md: "center" },
             flexShrink: 0,
             order: { xs: 2, md: 3 },
           }}
         >
-          <Button
-            component={NavLink}
-            to={toLocalizedPath("/auth/login")}
-            variant="contained"
+          <Stack
+            direction="row"
+            spacing={1}
             sx={{
-              width: { xs: "100%", sm: "auto" },
-              minWidth: { sm: 160 },
-              height: { xs: 52, sm: 56, md: 58 },
-              px: 4,
-              borderRadius: 999,
-              bgcolor: "#163a63",
-              color: "#fff",
-              fontWeight: 800,
-              boxShadow: "0 16px 32px rgba(22, 58, 99, 0.22)",
-              "&:hover": {
-                bgcolor: "#112f4f",
-                boxShadow: "0 18px 36px rgba(22, 58, 99, 0.26)",
-              },
+              width: "100%",
+              justifyContent: { xs: "stretch", sm: "center", md: "flex-end" },
+              alignItems: "center",
+              gap: 1,
             }}
           >
-            {t("header.login")}
-          </Button>
-          <Button
-            component={NavLink}
-            to={buildLocalizedPath(nextLanguage, currentPathWithoutLanguage)}
-            variant="outlined"
-            sx={{
-              ml: 1,
-              borderRadius: 999,
-              minWidth: 72,
-              borderColor: "#163a63",
-              color: "#163a63",
-              fontWeight: 800,
-            }}
-          >
-            {nextLanguage === "fa" ? t("language.fa") : t("language.en")}
-          </Button>
+            <Button
+              component={NavLink}
+              to={toLocalizedPath("/auth/login")}
+              variant="contained"
+              sx={{
+                flex: { xs: 1, sm: "0 1 auto" },
+                minWidth: { xs: 0, sm: 122, md: 132 },
+                height: { xs: 44, sm: 46, md: 48 },
+                px: { xs: 2.2, sm: 2.8, md: 3.2 },
+                borderRadius: 999,
+                bgcolor: "#163a63",
+                color: "#fff",
+                fontWeight: 800,
+                fontSize: { xs: "0.82rem", sm: "0.86rem" },
+                lineHeight: 1,
+                whiteSpace: "nowrap",
+                boxShadow: "0 16px 32px rgba(22, 58, 99, 0.22)",
+                "&:hover": {
+                  bgcolor: "#112f4f",
+                  boxShadow: "0 18px 36px rgba(22, 58, 99, 0.26)",
+                },
+              }}
+            >
+              {t("header.login")}
+            </Button>
+            <Button
+              component={NavLink}
+              to={buildLocalizedPath(nextLanguage, currentPathWithoutLanguage)}
+              variant="outlined"
+              sx={{
+                minWidth: { xs: 68, sm: 72, md: 76 },
+                height: { xs: 44, sm: 46, md: 48 },
+                px: { xs: 1.6, sm: 1.8 },
+                borderRadius: 999,
+                borderWidth: 1.5,
+                borderColor: alpha("#163a63", 0.22),
+                bgcolor: alpha("#ffffff", 0.7),
+                color: "#163a63",
+                fontWeight: 800,
+                fontSize: { xs: "0.8rem", sm: "0.84rem" },
+                lineHeight: 1,
+                boxShadow: "0 8px 22px rgba(15, 23, 42, 0.06)",
+                "&:hover": {
+                  borderWidth: 1.5,
+                  borderColor: "#163a63",
+                  bgcolor: "#ffffff",
+                },
+              }}
+            >
+              {nextLanguage === "fa" ? t("language.fa") : t("language.en")}
+            </Button>
+          </Stack>
         </Box>
       </Toolbar>
     </AppBar>

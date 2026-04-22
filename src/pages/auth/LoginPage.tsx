@@ -37,10 +37,13 @@ export function LoginPage() {
         <TextField label={t("auth.login.usernameOrEmail")} fullWidth />
         <TextField label={t("auth.login.password")} type="password" fullWidth />
         <Stack
-          direction={{ xs: "column", sm: "row" }}
+          direction="row"
           spacing={1}
-          justifyContent="space-between"
-          alignItems={{ xs: "flex-start", sm: "center" }}
+          sx={{
+            width: "100%",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
         >
           <FormControlLabel
             control={<Checkbox defaultChecked />}
