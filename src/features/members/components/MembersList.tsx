@@ -17,17 +17,11 @@ import {
   Typography,
 } from "@mui/material";
 import { useTranslation } from "react-i18next";
-import type { MemberCompany, MembersResponse } from "../types";
+import type { MembersResponse } from "../types";
 
 function sanitizeText(value: string | null | undefined) {
   const normalized = value?.trim();
   return normalized ? normalized : "-";
-}
-
-function getProductNames(member: MemberCompany) {
-  return member.mainProduct
-    .map((product) => product.name?.trim())
-    .filter((name): name is string => Boolean(name));
 }
 
 type MembersListProps = {
@@ -96,6 +90,7 @@ export function MembersList({
         label={t("members.field.companyName")}
         value={searchTerm}
         onChange={(event) => onSearchChange(event.target.value)}
+        placeholder={t("members.searchPlaceholder")}
         size="medium"
         fullWidth
       />
@@ -111,14 +106,24 @@ export function MembersList({
           borderColor: alpha("#16324f", 0.08),
         }}
       >
-        <TableContainer sx={{ overflowX: "auto" }}>
-          <Table sx={{ minWidth: 860 }}>
+        <TableContainer
+          sx={{
+            overflowX: "auto",
+            "& .MuiTableCell-root": {
+              px: { xs: 1.2, sm: 1.6 },
+              py: 1.35,
+              textAlign: "start",
+            },
+          }}
+        >
+          <Table sx={{ minWidth: 860, width: "100%" }}>
             <TableHead>
               <TableRow
                 sx={{
                   bgcolor: alpha("#eef4fa", 0.95),
                   "& .MuiTableCell-root": {
                     borderBottomColor: alpha("#16324f", 0.1),
+                    fontSize: "0.82rem",
                   },
                 }}
               >
@@ -128,7 +133,6 @@ export function MembersList({
                   t("members.field.nationalIdentifier"),
                   t("members.field.city"),
                   t("members.field.registrationNumber"),
-                  t("members.field.mainProducts"),
                 ].map((label) => (
                   <TableCell
                     key={label}
@@ -144,14 +148,19 @@ export function MembersList({
               </TableRow>
             </TableHead>
             <TableBody>
-              {data.items.map((member) => {
-                const products = getProductNames(member);
-
+              {data.items.map((member, index) => {
                 return (
                   <TableRow
                     key={member.companyId}
                     hover
                     sx={{
+                      bgcolor:
+                        index % 2 === 0
+                          ? alpha("#ffffff", 0.96)
+                          : alpha("#f8fbff", 0.72),
+                      "&:hover": {
+                        bgcolor: alpha("#eaf3fc", 0.7),
+                      },
                       "&:last-child td": { borderBottom: 0 },
                       "& .MuiTableCell-root": {
                         verticalAlign: "top",
@@ -160,16 +169,8 @@ export function MembersList({
                     }}
                   >
                     <TableCell sx={{ minWidth: 180 }}>
-                      <Typography
-                        sx={{ fontWeight: 800, color: "#16324f", mb: 0.75 }}
-                      >
+                      <Typography sx={{ fontWeight: 800, color: "#16324f" }}>
                         {sanitizeText(member.companyName)}
-                      </Typography>
-                      <Typography
-                        variant="body2"
-                        sx={{ color: "text.secondary" }}
-                      >
-                        {member.companyId.slice(0, 8)}
                       </Typography>
                     </TableCell>
                     <TableCell sx={{ minWidth: 120 }}>
@@ -189,7 +190,11 @@ export function MembersList({
                       {sanitizeText(member.nationalIdentifier)}
                     </TableCell>
                     <TableCell
-                      sx={{ color: "text.secondary", whiteSpace: "nowrap" }}
+                      sx={{
+                        color: "text.secondary",
+                        whiteSpace: "normal",
+                        minWidth: 150,
+                      }}
                     >
                       {sanitizeText(member.city)}
                     </TableCell>
@@ -197,35 +202,6 @@ export function MembersList({
                       sx={{ color: "text.secondary", whiteSpace: "nowrap" }}
                     >
                       {sanitizeText(member.registrationNumber)}
-                    </TableCell>
-                    <TableCell sx={{ minWidth: 260 }}>
-                      {products.length > 0 ? (
-                        <Stack
-                          direction="row"
-                          spacing={0.8}
-                          useFlexGap
-                          sx={{ flexWrap: "wrap" }}
-                        >
-                          {products.slice(0, 4).map((product) => (
-                            <Chip
-                              key={product}
-                              label={product}
-                              sx={{
-                                bgcolor: alpha("#163a63", 0.08),
-                                color: "#16324f",
-                                fontWeight: 600,
-                              }}
-                            />
-                          ))}
-                        </Stack>
-                      ) : (
-                        <Typography
-                          variant="body2"
-                          sx={{ color: "text.secondary" }}
-                        >
-                          {t("members.noProducts")}
-                        </Typography>
-                      )}
                     </TableCell>
                   </TableRow>
                 );
