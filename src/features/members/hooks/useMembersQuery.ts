@@ -12,6 +12,7 @@ export function useMembersQuery(params: MembersQueryParams = {}) {
   const normalizedParams = {
     pageNumber: params.pageNumber ?? 1,
     pageSize: params.pageSize ?? 10,
+    searchTerm: params.searchTerm?.trim() ?? "",
   };
 
   return useQuery({

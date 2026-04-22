@@ -169,5 +169,11 @@
   "members.field.city": "شهر",
   "members.field.registrationNumber": "شماره ثبت",
   "members.field.mainProducts": "محصولات اصلی",
-  "members.noProducts": "محصولی ثبت نشده است"
+  "members.noProducts": "محصولی ثبت نشده است",
+  "members.filteredCount": "{{count}} نتیجه در این صفحه",
+  "members.searchPlaceholder": "جستجو بر اساس نام شرکت...",
+  "members.searchEmpty": "هیچ عضوی با جستجوی شما در این صفحه پیدا نشد.",
+  "members.field.companyName": "نام شرکت",
+  "members.field.role": "نقش",
+  "members.showingCount": "نمایش {{count}} شرکت در این صفحه"
 }

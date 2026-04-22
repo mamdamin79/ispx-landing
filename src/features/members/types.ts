@@ -29,6 +29,7 @@ export type PaginatedResponse<T> = {
 export type MembersQueryParams = {
   pageNumber?: number;
   pageSize?: number;
+  searchTerm?: string;
 };
 
 export type MembersResponse = PaginatedResponse<MemberCompany>;

@@ -169,5 +169,11 @@
   "members.field.city": "City",
   "members.field.registrationNumber": "Registration No.",
   "members.field.mainProducts": "Main products",
-  "members.noProducts": "No products registered"
+  "members.noProducts": "No products registered",
+  "members.filteredCount": "{{count}} records on this page",
+  "members.searchPlaceholder": "Search by company name...",
+  "members.searchEmpty": "No members match your search on this page.",
+  "members.field.companyName": "Company",
+  "members.field.role": "Role",
+  "members.showingCount": "Showing {{count}} companies on this page"
 }
