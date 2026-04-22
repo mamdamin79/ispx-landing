@@ -20,6 +20,11 @@ export type FaqItem = {
   answerKey: string;
 };
 
+export type AboutInfoSection = {
+  key: string;
+  icon: "organization" | "strategy" | "focus" | "audience";
+};
+
 export const navItems: NavItem[] = [
   { labelKey: "nav.home", path: "/" },
   { labelKey: "nav.about", path: "/about" },
@@ -116,4 +121,25 @@ export const faqItems: FaqItem[] = [
     questionKey: "faq.item.11.question",
     answerKey: "faq.item.11.answer",
   },
+];
+
+export const aboutInfoSections: AboutInfoSection[] = [
+  { key: "about.section.1", icon: "organization" },
+  { key: "about.section.2", icon: "strategy" },
+];
+
+export const aboutObjectiveKeys = [
+  "about.objective.1",
+  "about.objective.2",
+  "about.objective.3",
+  "about.objective.4",
+  "about.objective.5",
+  "about.objective.6",
+  "about.objective.7",
+];
+
+export const aboutEnterpriseAudienceKeys = [
+  "about.enterpriseAudience.1",
+  "about.enterpriseAudience.2",
+  "about.enterpriseAudience.3",
 ];

@@ -1,7 +1,7 @@
 import { Stack } from "@mui/material";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ContentPanel, PageIntro } from "../components/common";
+import { ContentPanel } from "../components/common";
 import { MembersList, useMembersQuery } from "../features/members";
 
 const PAGE_SIZE = 10;
