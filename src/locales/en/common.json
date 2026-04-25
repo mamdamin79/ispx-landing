@@ -77,6 +77,7 @@
   "auth.layout.feature.fastAccess": "Fast access to user services",
   "auth.layout.feature.passwordRecovery": "Password recovery and account support",
   "auth.layout.feature.profileUpdate": "Complete and update membership profile",
+  "auth.layout.backToHome": "Back to Home",
   "auth.layout.tab.login": "Sign In",
   "auth.layout.tab.register": "Create Account",
   "auth.layout.tab.forgotPassword": "Recover Password",

@@ -1,3 +1,5 @@
+import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
+import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import { alpha, Box, Button, Paper, Stack, Typography } from "@mui/material";
 import type { Theme } from "@mui/material/styles";
 import { useTranslation } from "react-i18next";
@@ -9,6 +11,7 @@ export function AuthLayout() {
   const { t } = useTranslation();
   const language = useCurrentLanguage();
   const toLocalizedPath = useLocalizedPath();
+  const isRtl = getDirection(language) === "rtl";
 
   return (
     <Box
@@ -29,7 +32,7 @@ export function AuthLayout() {
         `,
       })}
     >
-      <Box sx={{ width: "100%", maxWidth: 1100 }}>
+      <Box sx={{ width: "100%", maxWidth: { xs: 620, md: 1100 } }}>
         <Paper
           elevation={0}
           sx={(theme) => ({
@@ -45,6 +48,7 @@ export function AuthLayout() {
           >
             <Box
               sx={(theme) => ({
+                display: { xs: "none", md: "block" },
                 flex: { md: 0.95 },
                 p: { xs: 2.5, md: 4 },
                 color: theme.palette.primary.contrastText,
@@ -107,11 +111,51 @@ export function AuthLayout() {
             <Box
               sx={(theme) => ({
                 flex: 1.05,
+                width: "100%",
+                mx: "auto",
                 p: { xs: 2, sm: 2.5, md: 3 },
                 bgcolor: alpha(theme.palette.background.paper, 0.97),
               })}
             >
               <Stack spacing={2.5}>
+                <Button
+                  component={NavLink}
+                  to={toLocalizedPath("/")}
+                  variant="text"
+                  startIcon={
+                    isRtl ? undefined : (
+                      <ArrowBackRoundedIcon sx={{ fontSize: 18 }} />
+                    )
+                  }
+                  endIcon={
+                    isRtl ? (
+                      <ArrowForwardRoundedIcon sx={{ fontSize: 18 }} />
+                    ) : undefined
+                  }
+                  sx={(theme) => ({
+                    alignSelf: "flex-start",
+                    px: 0.4,
+                    py: 0.2,
+                    minWidth: 0,
+                    color: theme.palette.secondary.main,
+                    fontWeight: 600,
+                    "& .MuiButton-startIcon, & .MuiButton-endIcon": {
+                      margin: 0,
+                    },
+                    "& .MuiButton-endIcon": {
+                      marginInlineStart: 0.5,
+                    },
+                    "& .MuiButton-startIcon": {
+                      marginInlineEnd: 0.5,
+                    },
+                    "&:hover": {
+                      bgcolor: "transparent",
+                      color: theme.palette.primary.main,
+                    },
+                  })}
+                >
+                  {t("auth.layout.backToHome")}
+                </Button>
                 <Stack
                   direction="row"
                   spacing={1}

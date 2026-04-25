@@ -22,9 +22,10 @@ export function MembersPage() {
     };
   }, [searchTerm]);
 
-  useEffect(() => {
+  const handleSearchChange = (value: string) => {
     setPage(1);
-  }, [debouncedSearchTerm]);
+    setSearchTerm(value);
+  };
 
   const membersQuery = useMembersQuery({
     pageNumber: page,
@@ -47,7 +48,7 @@ export function MembersPage() {
           page={page}
           onPageChange={setPage}
           searchTerm={searchTerm}
-          onSearchChange={setSearchTerm}
+          onSearchChange={handleSearchChange}
         />
       </ContentPanel>
     </Stack>

@@ -150,16 +150,27 @@ export function RightSidebar({ newsItems, sponsorKeys }: RightSidebarProps) {
         <Paper
           elevation={0}
           sx={(theme) => ({
-            p: { xs: 2, md: 2.5 },
             borderRadius: theme.custom.radius.panel,
+            overflow: "hidden",
             bgcolor: alpha(theme.palette.background.paper, 0.95),
             boxShadow: theme.custom.shadow.panel,
           })}
         >
-          <Typography sx={{ fontWeight: 700, color: "text.primary", mb: 1.5 }}>
-            {t("layout.notice.title")}
-          </Typography>
-          <Stack spacing={1.2}>
+          <Box
+            sx={(theme) => ({
+              p: { xs: 2, md: 2.5 },
+              background: `linear-gradient(180deg, ${theme.custom.surface.muted} 0%, ${alpha(
+                theme.palette.primary.light,
+                0.12
+              )} 100%)`,
+            })}
+          >
+            <Typography sx={{ fontWeight: 700, color: "text.primary" }}>
+              {t("layout.notice.title")}
+            </Typography>
+          </Box>
+
+          <Stack spacing={1.2} sx={{ p: 1.5 }}>
             {sponsorKeys.map((itemKey) => (
               <Paper
                 key={itemKey}
@@ -169,13 +180,15 @@ export function RightSidebar({ newsItems, sponsorKeys }: RightSidebarProps) {
                   borderRadius: theme.custom.radius.control,
                   bgcolor: theme.custom.surface.muted,
                   boxShadow: theme.custom.shadow.soft,
+                  border: "1px solid",
+                  borderColor: theme.custom.border.subtle,
                 })}
               >
                 <Typography
                   variant="body2"
                   sx={{ lineHeight: 1.9, color: "text.secondary" }}
                 >
-                  {t(itemKey)}
+                  • {t(itemKey)}
                 </Typography>
               </Paper>
             ))}

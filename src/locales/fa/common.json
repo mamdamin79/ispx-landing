@@ -72,6 +72,7 @@
   "auth.layout.feature.fastAccess": "دسترسی سریع به خدمات کاربران",
   "auth.layout.feature.passwordRecovery": "بازیابی رمز عبور و پشتیبانی حساب",
   "auth.layout.feature.profileUpdate": "تکمیل و بروزرسانی اطلاعات عضویت",
+  "auth.layout.backToHome": "بازگشت به صفحه اصلی",
   "auth.layout.tab.login": "ورود",
   "auth.layout.tab.register": "ایجاد حساب",
   "auth.layout.tab.forgotPassword": "بازیابی رمز",
