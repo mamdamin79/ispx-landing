@@ -68,12 +68,12 @@ export function RightSidebar({ newsItems, sponsorKeys }: RightSidebarProps) {
                   overflow: "hidden",
                   borderRadius: theme.custom.radius.card,
                   bgcolor: theme.palette.background.paper,
-                  boxShadow: "0 12px 26px rgba(15, 23, 42, 0.07)",
+                  boxShadow: theme.custom.shadow.card,
                   transition: "0.2s ease",
                   cursor: "pointer",
                   "&:hover": {
                     transform: "translateY(-2px)",
-                    boxShadow: "0 18px 32px rgba(15, 23, 42, 0.10)",
+                    boxShadow: theme.custom.shadow.panel,
                   },
                 })}
               >

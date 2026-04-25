@@ -1,12 +1,15 @@
 import { CssBaseline, ThemeProvider } from "@mui/material";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Navigate, Route, Routes, useParams } from "react-router-dom";
 import { AppLayout, AuthLayout } from "./components";
 import {
+  type AppColorMode,
   type AppLanguage,
+  colorModeStorageKey,
   defaultLanguage,
   getDirection,
+  getPreferredColorMode,
   getPreferredLanguage,
   isSupportedLanguage,
   languageStorageKey,
@@ -24,11 +27,19 @@ import {
 } from "./pages";
 import { createAppTheme } from "./theme";
 
-function LocalizedRoutes() {
+type LocalizedRoutesProps = {
+  mode: AppColorMode;
+  onToggleMode: () => void;
+};
+
+function LocalizedRoutes({ mode, onToggleMode }: LocalizedRoutesProps) {
   const language = useCurrentLanguage();
   const { i18n } = useTranslation();
   const direction = getDirection(language);
-  const theme = useMemo(() => createAppTheme(direction), [direction]);
+  const theme = useMemo(
+    () => createAppTheme(direction, mode),
+    [direction, mode]
+  );
 
   useEffect(() => {
     if (i18n.language !== language) {
@@ -50,7 +61,7 @@ function LocalizedRoutes() {
           <Route path="forgot-password" element={<ForgotPasswordPage />} />
           <Route path="*" element={<Navigate to="login" replace />} />
         </Route>
-        <Route element={<AppLayout />}>
+        <Route element={<AppLayout mode={mode} onToggleMode={onToggleMode} />}>
           <Route index element={<HomePage />} />
           <Route path="about" element={<AboutPage />} />
           <Route path="members" element={<MembersPage />} />
@@ -63,16 +74,26 @@ function LocalizedRoutes() {
   );
 }
 
-function LangBoundary() {
+type LangBoundaryProps = {
+  mode: AppColorMode;
+  onToggleMode: () => void;
+};
+
+function LangBoundary({ mode, onToggleMode }: LangBoundaryProps) {
   const { lang } = useParams();
   if (!lang || !isSupportedLanguage(lang)) {
     return <Navigate to={`/${defaultLanguage}`} replace />;
   }
-  return <LocalizedRoutes />;
+  return <LocalizedRoutes mode={mode} onToggleMode={onToggleMode} />;
 }
 
 export function App() {
   const preferredLanguage: AppLanguage = getPreferredLanguage();
+  const [mode, setMode] = useState<AppColorMode>(getPreferredColorMode);
+
+  useEffect(() => {
+    localStorage.setItem(colorModeStorageKey, mode);
+  }, [mode]);
 
   return (
     <Routes>
@@ -80,7 +101,19 @@ export function App() {
         path="/"
         element={<Navigate to={`/${preferredLanguage}`} replace />}
       />
-      <Route path=":lang/*" element={<LangBoundary />} />
+      <Route
+        path=":lang/*"
+        element={
+          <LangBoundary
+            mode={mode}
+            onToggleMode={() =>
+              setMode((previousMode) =>
+                previousMode === "light" ? "dark" : "light"
+              )
+            }
+          />
+        }
+      />
       <Route
         path="*"
         element={<Navigate to={`/${defaultLanguage}`} replace />}

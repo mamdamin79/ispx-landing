@@ -55,7 +55,7 @@ export function MainContent({
             borderRadius: theme.custom.radius.card,
             p: { xs: 2, md: 3 },
             bgcolor: theme.custom.surface.muted,
-            boxShadow: "inset 0 2px 12px rgba(15, 23, 42, 0.04)",
+            boxShadow: `inset 0 2px 12px ${alpha(theme.palette.text.primary, 0.08)}`,
           })}
         >
           <Typography

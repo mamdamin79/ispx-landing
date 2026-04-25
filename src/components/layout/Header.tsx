@@ -1,15 +1,20 @@
+import DarkModeRoundedIcon from "@mui/icons-material/DarkModeRounded";
+import LightModeRoundedIcon from "@mui/icons-material/LightModeRounded";
 import {
   AppBar,
   alpha,
   Box,
   Button,
+  IconButton,
   Paper,
   Stack,
   Toolbar,
+  Tooltip,
 } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import { NavLink, useLocation } from "react-router-dom";
 import type { NavItem } from "../../data";
+import type { AppColorMode } from "../../i18n/config";
 import { buildLocalizedPath, stripLanguagePrefix } from "../../i18n/config";
 import { useCurrentLanguage, useLocalizedPath } from "../../i18n/hooks";
 
@@ -17,9 +22,11 @@ const LEFT_DRAWER_WIDTH = 250;
 
 type HeaderProps = {
   navItems: NavItem[];
+  mode: AppColorMode;
+  onToggleMode: () => void;
 };
 
-export function Header({ navItems }: HeaderProps) {
+export function Header({ navItems, mode, onToggleMode }: HeaderProps) {
   const { t } = useTranslation();
   const currentLanguage = useCurrentLanguage();
   const toLocalizedPath = useLocalizedPath();
@@ -169,6 +176,32 @@ export function Header({ navItems }: HeaderProps) {
               gap: 1,
             }}
           >
+            <Tooltip title={t("header.toggleTheme")}>
+              <IconButton
+                onClick={onToggleMode}
+                sx={(theme) => ({
+                  width: { xs: 44, sm: 46, md: 48 },
+                  height: { xs: 44, sm: 46, md: 48 },
+                  borderRadius: theme.custom.radius.pill,
+                  border: "1.5px solid",
+                  borderColor: alpha(theme.palette.primary.main, 0.22),
+                  bgcolor: alpha(theme.palette.background.paper, 0.7),
+                  color: theme.palette.primary.main,
+                  boxShadow: theme.custom.shadow.soft,
+                  "&:hover": {
+                    borderColor: theme.palette.primary.main,
+                    bgcolor: theme.palette.background.paper,
+                  },
+                })}
+                aria-label={t("header.toggleTheme")}
+              >
+                {mode === "dark" ? (
+                  <LightModeRoundedIcon fontSize="small" />
+                ) : (
+                  <DarkModeRoundedIcon fontSize="small" />
+                )}
+              </IconButton>
+            </Tooltip>
             <Button
               component={NavLink}
               to={toLocalizedPath("/auth/login")}

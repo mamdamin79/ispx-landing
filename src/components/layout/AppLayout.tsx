@@ -2,6 +2,7 @@ import { alpha, Box } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { homeSections, navItems, newsItems, sponsorKeys } from "../../data";
+import type { AppColorMode } from "../../i18n/config";
 import { getDirection, stripLanguagePrefix } from "../../i18n/config";
 import { useCurrentLanguage } from "../../i18n/hooks";
 import { Header } from "./Header";
@@ -9,7 +10,12 @@ import { LeftSidebar } from "./LeftSidebar";
 import { PageShell } from "./PageShell";
 import { RightSidebar } from "./RightSidebar";
 
-export function AppLayout() {
+type AppLayoutProps = {
+  mode: AppColorMode;
+  onToggleMode: () => void;
+};
+
+export function AppLayout({ mode, onToggleMode }: AppLayoutProps) {
   const { t } = useTranslation();
   const language = useCurrentLanguage();
   const location = useLocation();
@@ -35,7 +41,7 @@ export function AppLayout() {
         `,
       })}
     >
-      <Header navItems={navItems} />
+      <Header navItems={navItems} mode={mode} onToggleMode={onToggleMode} />
       <PageShell
         leftSidebar={
           isHomePage ? (

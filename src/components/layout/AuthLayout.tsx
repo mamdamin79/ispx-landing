@@ -1,4 +1,5 @@
 import { alpha, Box, Button, Paper, Stack, Typography } from "@mui/material";
+import type { Theme } from "@mui/material/styles";
 import { useTranslation } from "react-i18next";
 import { NavLink, Outlet } from "react-router-dom";
 import { getDirection } from "../../i18n/config";
@@ -148,17 +149,17 @@ export function AuthLayout() {
   );
 }
 
-const authTabSx = {
+const authTabSx = (theme: Theme) => ({
   minWidth: 0,
   borderRadius: 999,
   px: 2.2,
   py: 0.9,
   color: "text.secondary",
   bgcolor: "background.paper",
-  boxShadow: "0 8px 20px rgba(15, 23, 42, 0.06)",
+  boxShadow: theme.custom.shadow.soft,
   "&.active": {
     color: "primary.contrastText",
     bgcolor: "primary.main",
-    boxShadow: "0 12px 26px rgba(22, 58, 99, 0.18)",
+    boxShadow: theme.custom.shadow.brandSoft,
   },
-};
+});

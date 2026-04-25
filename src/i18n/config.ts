@@ -1,8 +1,10 @@
 export const supportedLanguages = ["fa", "en"] as const;
 export type AppLanguage = (typeof supportedLanguages)[number];
+export type AppColorMode = "light" | "dark";
 
 export const defaultLanguage: AppLanguage = "fa";
 export const languageStorageKey = "app-language";
+export const colorModeStorageKey = "app-color-mode";
 
 export function isSupportedLanguage(value: string): value is AppLanguage {
   return supportedLanguages.includes(value as AppLanguage);
@@ -20,6 +22,17 @@ export function getPreferredLanguage(): AppLanguage {
 
   const browserLang = navigator.language.toLowerCase();
   return browserLang.startsWith("fa") ? "fa" : defaultLanguage;
+}
+
+export function getPreferredColorMode(): AppColorMode {
+  const saved = localStorage.getItem(colorModeStorageKey);
+  if (saved === "light" || saved === "dark") {
+    return saved;
+  }
+
+  return window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
 }
 
 export function buildLocalizedPath(

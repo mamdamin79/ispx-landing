@@ -1,6 +1,7 @@
 import { alpha, createTheme } from "@mui/material/styles";
 
 type AppDirection = "rtl" | "ltr";
+type AppMode = "light" | "dark";
 
 type AppCustomTheme = {
   radius: {
@@ -44,32 +45,52 @@ declare module "@mui/material/styles" {
   }
 }
 
-export function createAppTheme(direction: AppDirection) {
+export function createAppTheme(direction: AppDirection, mode: AppMode) {
   const isRtl = direction === "rtl";
+  const isDark = mode === "dark";
+
+  const palette = {
+    mode,
+    primary: isDark
+      ? {
+          main: "#4f8fcb",
+          light: "#73a8d8",
+          dark: "#35699c",
+          contrastText: "#ffffff",
+        }
+      : {
+          main: "#163a63",
+          light: "#21558f",
+          dark: "#112f4f",
+          contrastText: "#ffffff",
+        },
+    secondary: {
+      main: isDark ? "#3ea6b7" : "#2563a6",
+    },
+    text: isDark
+      ? {
+          primary: "#e5edf5",
+          secondary: "#a6b4c3",
+        }
+      : {
+          primary: "#0f172a",
+          secondary: "#475569",
+        },
+    background: isDark
+      ? {
+          default: "#0b1220",
+          paper: "#111a2b",
+        }
+      : {
+          default: "#eef3f8",
+          paper: "#ffffff",
+        },
+    divider: isDark ? alpha("#cbd5e1", 0.14) : alpha("#16324f", 0.1),
+  } as const;
 
   return createTheme({
     direction,
-    palette: {
-      mode: "light",
-      primary: {
-        main: "#163a63",
-        light: "#21558f",
-        dark: "#112f4f",
-        contrastText: "#ffffff",
-      },
-      secondary: {
-        main: "#2563a6",
-      },
-      text: {
-        primary: "#0f172a",
-        secondary: "#475569",
-      },
-      background: {
-        default: "#eef3f8",
-        paper: "#ffffff",
-      },
-      divider: alpha("#16324f", 0.1),
-    },
+    palette,
     custom: {
       radius: {
         panel: {
@@ -81,24 +102,36 @@ export function createAppTheme(direction: AppDirection) {
         pill: 999,
       },
       surface: {
-        soft: alpha("#ffffff", 0.94),
-        muted: alpha("#f8fbff", 0.95),
+        soft: isDark ? alpha("#152238", 0.92) : alpha("#ffffff", 0.94),
+        muted: isDark ? alpha("#1a2a43", 0.88) : alpha("#f8fbff", 0.95),
       },
       text: {
-        heading: "#16324f",
+        heading: isDark ? "#d8e5f4" : "#16324f",
       },
       border: {
-        subtle: alpha("#16324f", 0.08),
+        subtle: isDark ? alpha("#cbd5e1", 0.16) : alpha("#16324f", 0.08),
       },
       shadow: {
-        soft: "0 8px 22px rgba(15, 23, 42, 0.06)",
-        card: "0 12px 26px rgba(15, 23, 42, 0.06)",
-        panel: "0 16px 32px rgba(15, 23, 42, 0.08)",
-        brandSoft: "0 14px 28px rgba(22, 58, 99, 0.18)",
-        brandPanel: "0 24px 50px rgba(22, 58, 99, 0.24)",
+        soft: isDark
+          ? "0 8px 22px rgba(2, 6, 23, 0.45)"
+          : "0 8px 22px rgba(15, 23, 42, 0.06)",
+        card: isDark
+          ? "0 12px 26px rgba(2, 6, 23, 0.48)"
+          : "0 12px 26px rgba(15, 23, 42, 0.06)",
+        panel: isDark
+          ? "0 16px 32px rgba(2, 6, 23, 0.52)"
+          : "0 16px 32px rgba(15, 23, 42, 0.08)",
+        brandSoft: isDark
+          ? "0 14px 28px rgba(47, 111, 168, 0.32)"
+          : "0 14px 28px rgba(22, 58, 99, 0.18)",
+        brandPanel: isDark
+          ? "0 24px 50px rgba(17, 35, 64, 0.42)"
+          : "0 24px 50px rgba(22, 58, 99, 0.24)",
       },
       gradient: {
-        brand: "linear-gradient(135deg, #163a63 0%, #21558f 100%)",
+        brand: isDark
+          ? "linear-gradient(135deg, #1f3e63 0%, #2d608f 100%)"
+          : "linear-gradient(135deg, #163a63 0%, #21558f 100%)",
       },
     },
     shape: {
@@ -229,8 +262,8 @@ export function createAppTheme(direction: AppDirection) {
           body: {
             margin: 0,
             fontFamily: '"Vazirmatn", "Tahoma", sans-serif',
-            backgroundColor: "#eef3f8",
-            color: "#0f172a",
+            backgroundColor: palette.background.default,
+            color: palette.text.primary,
             WebkitFontSmoothing: "antialiased",
             MozOsxFontSmoothing: "grayscale",
           },
