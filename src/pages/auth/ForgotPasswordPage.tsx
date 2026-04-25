@@ -27,9 +27,6 @@ export function ForgotPasswordPage() {
       }
     >
       <Stack spacing={2}>
-        <Alert severity="info" sx={{ borderRadius: 3 }}>
-          {t("auth.forgot.info")}
-        </Alert>
         <TextField label={t("auth.forgot.emailOrMobile")} fullWidth />
         <Button
           variant="contained"

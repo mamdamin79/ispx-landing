@@ -107,7 +107,6 @@
   "auth.forgot.description": "Enter your registered email or mobile number to receive password recovery instructions.",
   "auth.forgot.remembered": "Remembered your password?",
   "auth.forgot.backToLogin": "Back to sign in",
-  "auth.forgot.info": "This is an MVP version and currently prepares only form UI and routes.",
   "auth.forgot.emailOrMobile": "Email or mobile number",
   "auth.forgot.submit": "Send recovery link",
   "layout.news.item.1.date": "Oct 14, 2026",

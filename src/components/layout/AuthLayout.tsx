@@ -30,83 +30,85 @@ export function AuthLayout() {
       })}
     >
       <Box sx={{ width: "100%", maxWidth: 1100 }}>
-        <Stack
-          direction={{ xs: "column", md: "row" }}
-          spacing={2.5}
-          sx={{ alignItems: "stretch" }}
+        <Paper
+          elevation={0}
+          sx={(theme) => ({
+            borderRadius: theme.custom.radius.panel,
+            overflow: "hidden",
+            boxShadow: theme.custom.shadow.panel,
+          })}
         >
-          <Paper
-            elevation={0}
-            sx={(theme) => ({
-              flex: { md: 0.95 },
-              p: { xs: 2.5, md: 4 },
-              borderRadius: 6,
-              color: theme.palette.primary.contrastText,
-              background: theme.custom.gradient.brand,
-              boxShadow: theme.custom.shadow.brandCard,
-            })}
+          <Stack
+            direction={{ xs: "column", md: "row" }}
+            spacing={0}
+            sx={{ alignItems: "stretch" }}
           >
-            <Stack
-              spacing={2.5}
-              sx={{ height: "100%", justifyContent: "space-between" }}
+            <Box
+              sx={(theme) => ({
+                flex: { md: 0.95 },
+                p: { xs: 2.5, md: 4 },
+                color: theme.palette.primary.contrastText,
+                background: theme.custom.gradient.brand,
+              })}
             >
-              <Box>
-                <Typography sx={{ fontWeight: 700, opacity: 0.9, mb: 1.5 }}>
-                  {t("auth.layout.badge")}
-                </Typography>
-                <Typography
-                  variant="h4"
-                  sx={{
-                    fontSize: { xs: "1.6rem", md: "2.15rem" },
-                    lineHeight: 1.6,
-                    mb: 2,
-                  }}
-                >
-                  {t("auth.layout.title")}
-                </Typography>
-                <Typography
-                  sx={(theme) => ({
-                    color: alpha(theme.palette.primary.contrastText, 0.88),
-                    lineHeight: 2,
-                  })}
-                >
-                  {t("auth.layout.description")}
-                </Typography>
-              </Box>
-
-              <Stack spacing={1.5}>
-                {[
-                  "auth.layout.feature.fastAccess",
-                  "auth.layout.feature.passwordRecovery",
-                  "auth.layout.feature.profileUpdate",
-                ].map((itemKey) => (
-                  <Paper
-                    key={itemKey}
-                    elevation={0}
+              <Stack
+                spacing={2.5}
+                sx={{ height: "100%", justifyContent: "space-between" }}
+              >
+                <Box>
+                  <Typography sx={{ fontWeight: 700, opacity: 0.9, mb: 1.5 }}>
+                    {t("auth.layout.badge")}
+                  </Typography>
+                  <Typography
+                    variant="h4"
+                    sx={{
+                      fontSize: { xs: "1.6rem", md: "2.15rem" },
+                      lineHeight: 1.6,
+                      mb: 2,
+                    }}
+                  >
+                    {t("auth.layout.title")}
+                  </Typography>
+                  <Typography
                     sx={(theme) => ({
-                      p: 1.5,
-                      borderRadius: 3,
-                      bgcolor: alpha(theme.palette.background.paper, 0.14),
-                      color: theme.palette.primary.contrastText,
+                      color: alpha(theme.palette.primary.contrastText, 0.88),
+                      lineHeight: 2,
                     })}
                   >
-                    <Typography sx={{ fontWeight: 600 }}>
-                      {t(itemKey)}
-                    </Typography>
-                  </Paper>
-                ))}
-              </Stack>
-            </Stack>
-          </Paper>
+                    {t("auth.layout.description")}
+                  </Typography>
+                </Box>
 
-          <Box sx={{ flex: 1.05 }}>
-            <Paper
-              elevation={0}
+                <Stack spacing={1.5}>
+                  {[
+                    "auth.layout.feature.fastAccess",
+                    "auth.layout.feature.passwordRecovery",
+                    "auth.layout.feature.profileUpdate",
+                  ].map((itemKey) => (
+                    <Paper
+                      key={itemKey}
+                      elevation={0}
+                      sx={(theme) => ({
+                        p: 1.5,
+                        borderRadius: 3,
+                        bgcolor: alpha(theme.palette.background.paper, 0.14),
+                        color: theme.palette.primary.contrastText,
+                      })}
+                    >
+                      <Typography sx={{ fontWeight: 600 }}>
+                        {t(itemKey)}
+                      </Typography>
+                    </Paper>
+                  ))}
+                </Stack>
+              </Stack>
+            </Box>
+
+            <Box
               sx={(theme) => ({
+                flex: 1.05,
                 p: { xs: 2, sm: 2.5, md: 3 },
-                borderRadius: 6,
                 bgcolor: alpha(theme.palette.background.paper, 0.97),
-                boxShadow: theme.custom.shadow.panel,
               })}
             >
               <Stack spacing={2.5}>
@@ -141,9 +143,9 @@ export function AuthLayout() {
                 </Stack>
                 <Outlet />
               </Stack>
-            </Paper>
-          </Box>
-        </Stack>
+            </Box>
+          </Stack>
+        </Paper>
       </Box>
     </Box>
   );
