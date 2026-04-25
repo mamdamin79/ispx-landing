@@ -1,4 +1,4 @@
-import { alpha, Box } from "@mui/material";
+import { alpha, Box, useMediaQuery } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { homeSections, navItems, newsItems, sponsorKeys } from "../../data";
@@ -20,12 +20,26 @@ export function AppLayout({ mode, onToggleMode }: AppLayoutProps) {
   const language = useCurrentLanguage();
   const location = useLocation();
   const navigate = useNavigate();
+  const isUnder1200 = useMediaQuery("(max-width:1199px)");
   const isHomePage = stripLanguagePrefix(location.pathname) === "/";
   const sectionParam = new URLSearchParams(location.search).get("section");
 
   const activeHomeSectionId =
     homeSections.find((section) => section.id === sectionParam)?.id ??
     homeSections[0].id;
+
+  const scrollToHomeSection = () => {
+    window.requestAnimationFrame(() => {
+      const sectionElement = document.getElementById("home-section-content");
+      if (!sectionElement) {
+        return;
+      }
+      sectionElement.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
+  };
 
   return (
     <Box
@@ -44,7 +58,7 @@ export function AppLayout({ mode, onToggleMode }: AppLayoutProps) {
       <Header navItems={navItems} mode={mode} onToggleMode={onToggleMode} />
       <PageShell
         leftSidebar={
-          isHomePage ? (
+          isHomePage && !isUnder1200 ? (
             <LeftSidebar
               items={homeSections.map((section) => ({
                 id: section.id,
@@ -61,6 +75,7 @@ export function AppLayout({ mode, onToggleMode }: AppLayoutProps) {
                   },
                   { replace: true }
                 );
+                scrollToHomeSection();
               }}
             />
           ) : null

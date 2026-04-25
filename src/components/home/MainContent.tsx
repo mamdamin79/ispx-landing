@@ -18,9 +18,11 @@ export function MainContent({
 
   return (
     <Paper
+      id="home-section-content"
       elevation={0}
       sx={(theme) => ({
         borderRadius: theme.custom.radius.panel,
+        scrollMarginTop: { xs: 156, sm: 136, lg: 118 },
         overflow: "hidden",
         bgcolor: alpha(theme.palette.background.paper, 0.96),
         boxShadow: theme.custom.shadow.panel,
