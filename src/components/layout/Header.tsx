@@ -31,12 +31,12 @@ export function Header({ navItems }: HeaderProps) {
     <AppBar
       position="sticky"
       elevation={0}
-      sx={{
-        bgcolor: alpha("#ffffff", 0.86),
-        color: "#0f172a",
+      sx={(theme) => ({
+        bgcolor: alpha(theme.palette.background.paper, 0.86),
+        color: theme.palette.text.primary,
         backdropFilter: "blur(14px)",
-        boxShadow: "0 12px 35px rgba(15, 23, 42, 0.08)",
-      }}
+        boxShadow: theme.custom.shadow.card,
+      })}
     >
       <Toolbar
         sx={{
@@ -53,7 +53,7 @@ export function Header({ navItems }: HeaderProps) {
           component={NavLink}
           to={toLocalizedPath("/")}
           elevation={0}
-          sx={{
+          sx={(theme) => ({
             width: { xs: "100%", md: LEFT_DRAWER_WIDTH },
             maxWidth: { md: LEFT_DRAWER_WIDTH },
             height: { xs: 52, sm: 56, md: 58 },
@@ -62,20 +62,20 @@ export function Header({ navItems }: HeaderProps) {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            background: "linear-gradient(135deg, #163a63 0%, #21558f 100%)",
-            color: "#fff",
-            fontWeight: 800,
+            background: theme.custom.gradient.brand,
+            color: theme.palette.primary.contrastText,
+            fontWeight: 700,
             letterSpacing: 0.3,
             flexShrink: 0,
-            boxShadow: "0 18px 36px rgba(22, 58, 99, 0.24)",
+            boxShadow: theme.custom.shadow.brandPanel,
             order: { xs: 1, md: 1 },
             textDecoration: "none",
             transition: "transform 160ms ease, box-shadow 160ms ease",
             "&:hover": {
               transform: "translateY(-1px)",
-              boxShadow: "0 20px 40px rgba(22, 58, 99, 0.28)",
+              boxShadow: theme.custom.shadow.brandPanel,
             },
-          }}
+          })}
         >
           <Box
             component="img"
@@ -123,26 +123,26 @@ export function Header({ navItems }: HeaderProps) {
                 to={toLocalizedPath(item.path)}
                 end={item.path === "/"}
                 size="small"
-                sx={{
+                sx={(theme) => ({
                   minWidth: 0,
                   borderRadius: 999,
                   px: { xs: 1.6, sm: 2.2 },
                   py: { xs: 0.7, sm: 0.9 },
-                  fontWeight: 700,
+                  fontWeight: 600,
                   fontSize: { xs: "0.72rem", sm: "0.82rem" },
-                  color: "#334155",
-                  bgcolor: alpha("#ffffff", 0.72),
-                  boxShadow: "0 8px 22px rgba(15, 23, 42, 0.06)",
+                  color: theme.palette.text.secondary,
+                  bgcolor: alpha(theme.palette.background.paper, 0.72),
+                  boxShadow: theme.custom.shadow.soft,
                   "&:hover": {
-                    bgcolor: "#ffffff",
-                    boxShadow: "0 12px 26px rgba(15, 23, 42, 0.08)",
+                    bgcolor: theme.palette.background.paper,
+                    boxShadow: theme.custom.shadow.card,
                   },
                   "&.active": {
-                    color: "#fff",
-                    bgcolor: "#163a63",
-                    boxShadow: "0 12px 26px rgba(22, 58, 99, 0.20)",
+                    color: theme.palette.primary.contrastText,
+                    bgcolor: theme.palette.primary.main,
+                    boxShadow: theme.custom.shadow.brandSoft,
                   },
-                }}
+                })}
               >
                 {t(item.labelKey)}
               </Button>
@@ -173,24 +173,24 @@ export function Header({ navItems }: HeaderProps) {
               component={NavLink}
               to={toLocalizedPath("/auth/login")}
               variant="contained"
-              sx={{
+              sx={(theme) => ({
                 flex: { xs: 1, sm: "0 1 auto" },
                 minWidth: { xs: 0, sm: 122, md: 132 },
                 height: { xs: 44, sm: 46, md: 48 },
                 px: { xs: 2.2, sm: 2.8, md: 3.2 },
                 borderRadius: 999,
-                bgcolor: "#163a63",
-                color: "#fff",
-                fontWeight: 800,
+                bgcolor: theme.palette.primary.main,
+                color: theme.palette.primary.contrastText,
+                fontWeight: 700,
                 fontSize: { xs: "0.82rem", sm: "0.86rem" },
                 lineHeight: 1,
                 whiteSpace: "nowrap",
-                boxShadow: "0 16px 32px rgba(22, 58, 99, 0.22)",
+                boxShadow: theme.custom.shadow.brandPanel,
                 "&:hover": {
-                  bgcolor: "#112f4f",
-                  boxShadow: "0 18px 36px rgba(22, 58, 99, 0.26)",
+                  bgcolor: theme.palette.primary.dark,
+                  boxShadow: theme.custom.shadow.brandPanel,
                 },
-              }}
+              })}
             >
               {t("header.login")}
             </Button>
@@ -198,25 +198,25 @@ export function Header({ navItems }: HeaderProps) {
               component={NavLink}
               to={buildLocalizedPath(nextLanguage, currentPathWithoutLanguage)}
               variant="outlined"
-              sx={{
+              sx={(theme) => ({
                 minWidth: { xs: 68, sm: 72, md: 76 },
                 height: { xs: 44, sm: 46, md: 48 },
                 px: { xs: 1.6, sm: 1.8 },
                 borderRadius: 999,
                 borderWidth: 1.5,
-                borderColor: alpha("#163a63", 0.22),
-                bgcolor: alpha("#ffffff", 0.7),
-                color: "#163a63",
-                fontWeight: 800,
+                borderColor: alpha(theme.palette.primary.main, 0.22),
+                bgcolor: alpha(theme.palette.background.paper, 0.7),
+                color: theme.palette.primary.main,
+                fontWeight: 700,
                 fontSize: { xs: "0.8rem", sm: "0.84rem" },
                 lineHeight: 1,
-                boxShadow: "0 8px 22px rgba(15, 23, 42, 0.06)",
+                boxShadow: theme.custom.shadow.soft,
                 "&:hover": {
                   borderWidth: 1.5,
-                  borderColor: "#163a63",
-                  bgcolor: "#ffffff",
+                  borderColor: theme.palette.primary.main,
+                  bgcolor: theme.palette.background.paper,
                 },
-              }}
+              })}
             >
               {nextLanguage === "fa" ? t("language.fa") : t("language.en")}
             </Button>

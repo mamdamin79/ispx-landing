@@ -56,31 +56,31 @@ export function ContactPage() {
             <Paper
               key={orgId}
               elevation={0}
-              sx={{
-                borderRadius: 4,
+              sx={(theme) => ({
+                borderRadius: theme.custom.radius.card,
                 overflow: "hidden",
-                bgcolor: alpha("#ffffff", 0.94),
-                boxShadow: "0 12px 26px rgba(15, 23, 42, 0.06)",
+                bgcolor: theme.custom.surface.soft,
+                boxShadow: theme.custom.shadow.card,
                 border: "1px solid",
-                borderColor: alpha("#16324f", 0.08),
-              }}
+                borderColor: theme.custom.border.subtle,
+              })}
             >
               <Box
-                sx={{
+                sx={(theme) => ({
                   px: { xs: 1.8, sm: 2.2 },
                   py: 1.1,
-                  bgcolor: alpha("#e6f0fa", 0.9),
+                  bgcolor: alpha(theme.palette.primary.light, 0.14),
                   borderBottom: "1px solid",
-                  borderColor: alpha("#16324f", 0.08),
-                }}
+                  borderColor: theme.custom.border.subtle,
+                })}
               >
                 <Typography
-                  sx={{
-                    fontWeight: 800,
-                    color: "#16324f",
+                  sx={(theme) => ({
+                    fontWeight: 700,
+                    color: theme.custom.text.heading,
                     lineHeight: 1.7,
                     fontSize: { xs: "0.95rem", sm: "1rem" },
-                  }}
+                  })}
                 >
                   {t(`contact.org.${orgId}.name`)}
                 </Typography>
@@ -92,13 +92,13 @@ export function ContactPage() {
                   return (
                     <Box
                       key={field.labelKey}
-                      sx={{
+                      sx={(theme) => ({
                         p: 1.1,
-                        borderRadius: 2.5,
-                        bgcolor: alpha("#f8fbff", 0.95),
+                        borderRadius: theme.custom.radius.control,
+                        bgcolor: theme.custom.surface.muted,
                         border: "1px solid",
-                        borderColor: alpha("#0f172a", 0.06),
-                      }}
+                        borderColor: alpha(theme.palette.text.primary, 0.06),
+                      })}
                     >
                       <Box
                         sx={{
@@ -109,29 +109,29 @@ export function ContactPage() {
                         }}
                       >
                         <Box
-                          sx={{
+                          sx={(theme) => ({
                             width: 24,
                             height: 24,
                             borderRadius: "50%",
                             display: "grid",
                             placeItems: "center",
-                            color: "#163a63",
-                            bgcolor: alpha("#e6f0fa", 0.95),
+                            color: theme.palette.primary.main,
+                            bgcolor: alpha(theme.palette.primary.light, 0.14),
                             border: "1px solid",
-                            borderColor: alpha("#16324f", 0.08),
+                            borderColor: theme.custom.border.subtle,
                             flexShrink: 0,
-                          }}
+                          })}
                         >
                           <FieldIcon sx={{ fontSize: 14 }} />
                         </Box>
                         <Typography
                           component="span"
-                          sx={{
-                            color: "#16324f",
-                            fontWeight: 800,
+                          sx={(theme) => ({
+                            color: theme.custom.text.heading,
+                            fontWeight: 700,
                             fontSize: "0.8rem",
                             lineHeight: 1.6,
-                          }}
+                          })}
                         >
                           {t(field.labelKey)}
                         </Typography>

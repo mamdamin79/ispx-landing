@@ -18,7 +18,10 @@ export function AuthFormShell({
     <Box>
       <Typography
         variant="h5"
-        sx={{ color: "#16324f", fontSize: { xs: "1.3rem", md: "1.55rem" } }}
+        sx={{
+          color: "text.primary",
+          fontSize: { xs: "1.3rem", md: "1.55rem" },
+        }}
       >
         {title}
       </Typography>

@@ -32,21 +32,24 @@ export function LeftSidebar({
     >
       <Paper
         elevation={0}
-        sx={{
-          borderRadius: { xs: 4, md: 5 },
+        sx={(theme) => ({
+          borderRadius: theme.custom.radius.panel,
           overflow: "hidden",
-          bgcolor: alpha("#ffffff", 0.95),
-          boxShadow: "0 20px 45px rgba(15, 23, 42, 0.09)",
-        }}
+          bgcolor: alpha(theme.palette.background.paper, 0.95),
+          boxShadow: theme.custom.shadow.panel,
+        })}
       >
         <Box
-          sx={{
+          sx={(theme) => ({
             p: { xs: 2, md: 2.5 },
-            background: "linear-gradient(180deg, #f8fbff 0%, #eef4fa 100%)",
-            color: "#fff",
-          }}
+            background: `linear-gradient(180deg, ${theme.custom.surface.muted} 0%, ${alpha(
+              theme.palette.primary.light,
+              0.12
+            )} 100%)`,
+            color: theme.palette.primary.contrastText,
+          })}
         >
-          <Typography sx={{ fontWeight: 800, mb: 0.5, color: "#16324f" }}>
+          <Typography sx={{ fontWeight: 700, mb: 0.5, color: "text.primary" }}>
             {t("layout.leftSidebar.title")}
           </Typography>
         </Box>
@@ -63,24 +66,30 @@ export function LeftSidebar({
                 fullWidth
                 variant={isActive ? "contained" : "text"}
                 onClick={() => onSelectItem?.(item.id)}
-                sx={{
+                sx={(theme) => ({
                   justifyContent: "flex-start",
-                  borderRadius: 3,
+                  borderRadius: theme.custom.radius.control,
                   py: { xs: 1.15, md: 1.3 },
                   px: 1.8,
-                  fontWeight: 700,
-                  color: isActive ? "#fff" : "#334155",
-                  bgcolor: isActive ? "#163a63" : "#ffffff",
+                  fontWeight: 600,
+                  color: isActive
+                    ? theme.palette.primary.contrastText
+                    : theme.palette.text.secondary,
+                  bgcolor: isActive
+                    ? theme.palette.primary.main
+                    : theme.palette.background.paper,
                   boxShadow: isActive
-                    ? "0 12px 28px rgba(22, 58, 99, 0.20)"
-                    : "0 10px 24px rgba(15, 23, 42, 0.05)",
+                    ? theme.custom.shadow.brandSoft
+                    : theme.custom.shadow.soft,
                   "&:hover": {
-                    bgcolor: isActive ? "#112f4f" : "#f8fbff",
+                    bgcolor: isActive
+                      ? theme.palette.primary.dark
+                      : theme.custom.surface.muted,
                     boxShadow: isActive
-                      ? "0 14px 30px rgba(22, 58, 99, 0.24)"
-                      : "0 12px 28px rgba(15, 23, 42, 0.07)",
+                      ? theme.custom.shadow.brandPanel
+                      : theme.custom.shadow.card,
                   },
-                }}
+                })}
               >
                 {item.label}
               </Button>

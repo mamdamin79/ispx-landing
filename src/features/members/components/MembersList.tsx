@@ -50,7 +50,7 @@ export function MembersList({
   if (isLoading && !data) {
     return (
       <Stack spacing={1.5} sx={{ py: 5, alignItems: "center" }}>
-        <CircularProgress size={34} sx={{ color: "#163a63" }} />
+        <CircularProgress size={34} color="primary" />
         <Typography sx={{ color: "text.secondary" }}>
           {t("members.loading")}
         </Typography>
@@ -60,7 +60,10 @@ export function MembersList({
 
   if (isError) {
     return (
-      <Alert severity="error" sx={{ borderRadius: 3 }}>
+      <Alert
+        severity="error"
+        sx={{ borderRadius: (theme) => theme.custom.radius.control }}
+      >
         {errorMessage || t("members.error")}
       </Alert>
     );
@@ -77,7 +80,10 @@ export function MembersList({
           size="small"
           fullWidth
         />
-        <Alert severity="info" sx={{ borderRadius: 3 }}>
+        <Alert
+          severity="info"
+          sx={{ borderRadius: (theme) => theme.custom.radius.control }}
+        >
           {searchTerm.trim() ? t("members.searchEmpty") : t("members.empty")}
         </Alert>
       </Stack>
@@ -97,14 +103,14 @@ export function MembersList({
 
       <Paper
         elevation={0}
-        sx={{
-          borderRadius: 4,
+        sx={(theme) => ({
+          borderRadius: theme.custom.radius.panel,
           overflow: "hidden",
-          bgcolor: alpha("#ffffff", 0.96),
-          boxShadow: "0 16px 32px rgba(15, 23, 42, 0.08)",
+          bgcolor: alpha(theme.palette.background.paper, 0.96),
+          boxShadow: theme.custom.shadow.panel,
           border: "1px solid",
-          borderColor: alpha("#16324f", 0.08),
-        }}
+          borderColor: theme.custom.border.subtle,
+        })}
       >
         <TableContainer
           sx={{
@@ -119,13 +125,13 @@ export function MembersList({
           <Table sx={{ minWidth: 860, width: "100%" }}>
             <TableHead>
               <TableRow
-                sx={{
-                  bgcolor: alpha("#eef4fa", 0.95),
+                sx={(theme) => ({
+                  bgcolor: alpha(theme.palette.primary.light, 0.12),
                   "& .MuiTableCell-root": {
-                    borderBottomColor: alpha("#16324f", 0.1),
+                    borderBottomColor: theme.palette.divider,
                     fontSize: "0.82rem",
                   },
-                }}
+                })}
               >
                 {[
                   t("members.field.companyName"),
@@ -137,8 +143,8 @@ export function MembersList({
                   <TableCell
                     key={label}
                     sx={{
-                      fontWeight: 800,
-                      color: "#16324f",
+                      fontWeight: 700,
+                      color: "text.primary",
                       whiteSpace: "nowrap",
                     }}
                   >
@@ -153,23 +159,28 @@ export function MembersList({
                   <TableRow
                     key={member.companyId}
                     hover
-                    sx={{
+                    sx={(theme) => ({
                       bgcolor:
                         index % 2 === 0
-                          ? alpha("#ffffff", 0.96)
-                          : alpha("#f8fbff", 0.72),
+                          ? alpha(theme.palette.background.paper, 0.96)
+                          : alpha(theme.palette.primary.light, 0.06),
                       "&:hover": {
-                        bgcolor: alpha("#eaf3fc", 0.7),
+                        bgcolor: alpha(theme.palette.primary.light, 0.12),
                       },
                       "&:last-child td": { borderBottom: 0 },
                       "& .MuiTableCell-root": {
                         verticalAlign: "top",
-                        borderBottomColor: alpha("#0f172a", 0.06),
+                        borderBottomColor: alpha(
+                          theme.palette.text.primary,
+                          0.06
+                        ),
                       },
-                    }}
+                    })}
                   >
                     <TableCell sx={{ minWidth: 180 }}>
-                      <Typography sx={{ fontWeight: 800, color: "#16324f" }}>
+                      <Typography
+                        sx={{ fontWeight: 700, color: "text.primary" }}
+                      >
                         {sanitizeText(member.companyName)}
                       </Typography>
                     </TableCell>
@@ -177,11 +188,11 @@ export function MembersList({
                       <Chip
                         label={sanitizeText(member.role)}
                         size="small"
-                        sx={{
-                          bgcolor: alpha("#e6f0fa", 0.95),
-                          color: "#16324f",
-                          fontWeight: 700,
-                        }}
+                        sx={(theme) => ({
+                          bgcolor: alpha(theme.palette.primary.light, 0.14),
+                          color: theme.palette.primary.dark,
+                          fontWeight: 600,
+                        })}
                       />
                     </TableCell>
                     <TableCell
@@ -211,16 +222,16 @@ export function MembersList({
         </TableContainer>
 
         <Box
-          sx={{
+          sx={(theme) => ({
             px: { xs: 1.5, sm: 2 },
             py: 1.3,
             borderTop: "1px solid",
-            borderColor: alpha("#16324f", 0.1),
-            bgcolor: alpha("#f8fbff", 0.9),
+            borderColor: theme.palette.divider,
+            bgcolor: theme.custom.surface.muted,
             display: "flex",
             justifyContent: "center",
             alignItems: "center",
-          }}
+          })}
         >
           <Pagination
             color="primary"

@@ -12,7 +12,7 @@ export function AuthLayout() {
   return (
     <Box
       dir={getDirection(language)}
-      sx={{
+      sx={(theme) => ({
         minHeight: "100vh",
         display: "flex",
         alignItems: "center",
@@ -21,12 +21,12 @@ export function AuthLayout() {
         py: 4,
         background: `
           radial-gradient(circle at top right, ${alpha(
-            "#1d4ed8",
+            theme.palette.secondary.main,
             0.12
           )}, transparent 24%),
-          linear-gradient(180deg, #f4f7fb 0%, #ebf1f7 100%)
+          linear-gradient(180deg, ${alpha(theme.palette.background.default, 0.72)} 0%, ${theme.palette.background.default} 100%)
         `,
-      }}
+      })}
     >
       <Box sx={{ width: "100%", maxWidth: 1100 }}>
         <Stack
@@ -36,21 +36,21 @@ export function AuthLayout() {
         >
           <Paper
             elevation={0}
-            sx={{
+            sx={(theme) => ({
               flex: { md: 0.95 },
               p: { xs: 2.5, md: 4 },
               borderRadius: 6,
-              color: "#fff",
-              background: "linear-gradient(135deg, #163a63 0%, #2563a6 100%)",
-              boxShadow: "0 24px 50px rgba(22, 58, 99, 0.22)",
-            }}
+              color: theme.palette.primary.contrastText,
+              background: theme.custom.gradient.brand,
+              boxShadow: theme.custom.shadow.brandCard,
+            })}
           >
             <Stack
               spacing={2.5}
               sx={{ height: "100%", justifyContent: "space-between" }}
             >
               <Box>
-                <Typography sx={{ fontWeight: 800, opacity: 0.9, mb: 1.5 }}>
+                <Typography sx={{ fontWeight: 700, opacity: 0.9, mb: 1.5 }}>
                   {t("auth.layout.badge")}
                 </Typography>
                 <Typography
@@ -64,7 +64,10 @@ export function AuthLayout() {
                   {t("auth.layout.title")}
                 </Typography>
                 <Typography
-                  sx={{ color: alpha("#ffffff", 0.88), lineHeight: 2 }}
+                  sx={(theme) => ({
+                    color: alpha(theme.palette.primary.contrastText, 0.88),
+                    lineHeight: 2,
+                  })}
                 >
                   {t("auth.layout.description")}
                 </Typography>
@@ -79,14 +82,14 @@ export function AuthLayout() {
                   <Paper
                     key={itemKey}
                     elevation={0}
-                    sx={{
+                    sx={(theme) => ({
                       p: 1.5,
                       borderRadius: 3,
-                      bgcolor: alpha("#ffffff", 0.14),
-                      color: "#fff",
-                    }}
+                      bgcolor: alpha(theme.palette.background.paper, 0.14),
+                      color: theme.palette.primary.contrastText,
+                    })}
                   >
-                    <Typography sx={{ fontWeight: 700 }}>
+                    <Typography sx={{ fontWeight: 600 }}>
                       {t(itemKey)}
                     </Typography>
                   </Paper>
@@ -98,12 +101,12 @@ export function AuthLayout() {
           <Box sx={{ flex: 1.05 }}>
             <Paper
               elevation={0}
-              sx={{
+              sx={(theme) => ({
                 p: { xs: 2, sm: 2.5, md: 3 },
                 borderRadius: 6,
-                bgcolor: alpha("#ffffff", 0.97),
-                boxShadow: "0 22px 44px rgba(15, 23, 42, 0.08)",
-              }}
+                bgcolor: alpha(theme.palette.background.paper, 0.97),
+                boxShadow: theme.custom.shadow.panel,
+              })}
             >
               <Stack spacing={2.5}>
                 <Stack
@@ -150,12 +153,12 @@ const authTabSx = {
   borderRadius: 999,
   px: 2.2,
   py: 0.9,
-  color: "#475569",
-  bgcolor: alpha("#f8fafc", 0.95),
+  color: "text.secondary",
+  bgcolor: "background.paper",
   boxShadow: "0 8px 20px rgba(15, 23, 42, 0.06)",
   "&.active": {
-    color: "#fff",
-    bgcolor: "#163a63",
+    color: "primary.contrastText",
+    bgcolor: "primary.main",
     boxShadow: "0 12px 26px rgba(22, 58, 99, 0.18)",
   },
 };

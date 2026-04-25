@@ -18,48 +18,48 @@ export function Hero() {
   return (
     <Paper
       elevation={0}
-      sx={{
+      sx={(theme) => ({
         p: { xs: 2, sm: 2.5, md: 3.5 },
-        borderRadius: { xs: 4, md: 6 },
-        color: "#fff",
+        borderRadius: theme.custom.radius.panel,
+        color: theme.palette.primary.contrastText,
         position: "relative",
         overflow: "hidden",
-        background: "linear-gradient(135deg, #163a63 0%, #2563a6 100%)",
-        boxShadow: "0 24px 50px rgba(22, 58, 99, 0.24)",
-      }}
+        background: theme.custom.gradient.brand,
+        boxShadow: theme.custom.shadow.brandPanel,
+      })}
     >
       <Box
-        sx={{
+        sx={(theme) => ({
           position: "absolute",
           inset: 0,
           background: `radial-gradient(circle at 15% 20%, ${alpha(
-            "#ffffff",
+            theme.palette.background.paper,
             0.14
           )}, transparent 24%)`,
-        }}
+        })}
       />
 
       <Stack spacing={2} sx={{ position: "relative", zIndex: 1 }}>
         <Chip
           label={t("hero.chip")}
-          sx={{
+          sx={(theme) => ({
             alignSelf: "flex-start",
             maxWidth: "100%",
-            bgcolor: alpha("#ffffff", 0.16),
-            color: "#fff",
-            fontWeight: 700,
+            bgcolor: alpha(theme.palette.background.paper, 0.16),
+            color: theme.palette.primary.contrastText,
+            fontWeight: 600,
             boxShadow: "0 10px 22px rgba(0,0,0,0.12)",
             "& .MuiChip-label": {
               px: { xs: 1.25, sm: 1.5 },
               whiteSpace: "normal",
             },
-          }}
+          })}
         />
 
         <Typography
           variant="h4"
           sx={{
-            fontWeight: 900,
+            fontWeight: 700,
             lineHeight: 1.5,
             fontSize: { xs: "1.35rem", sm: "1.6rem", md: "2.1rem" },
           }}
@@ -69,12 +69,12 @@ export function Hero() {
 
         <Typography
           variant="body1"
-          sx={{
+          sx={(theme) => ({
             lineHeight: 2,
-            color: alpha("#ffffff", 0.92),
+            color: alpha(theme.palette.primary.contrastText, 0.92),
             maxWidth: 760,
             fontSize: { xs: "0.92rem", sm: "1rem" },
-          }}
+          })}
         >
           {t("hero.description")}
         </Typography>
@@ -88,38 +88,38 @@ export function Hero() {
             component={NavLink}
             to={toLocalizedPath("/auth/login")}
             variant="contained"
-            sx={{
+            sx={(theme) => ({
               width: { xs: "100%", sm: "auto" },
-              bgcolor: "#fff",
-              color: "#163a63",
-              borderRadius: 999,
+              bgcolor: theme.palette.background.paper,
+              color: theme.palette.primary.main,
+              borderRadius: theme.custom.radius.pill,
               px: 3,
               py: 1,
-              fontWeight: 800,
+              fontWeight: 700,
               boxShadow: "0 14px 28px rgba(0,0,0,0.14)",
               "&:hover": {
-                bgcolor: "#f8fafc",
+                bgcolor: theme.custom.surface.muted,
               },
-            }}
+            })}
           >
             {t("hero.primaryCta")}
           </Button>
           <Button
             variant="outlined"
-            sx={{
+            sx={(theme) => ({
               width: { xs: "100%", sm: "auto" },
-              borderRadius: 999,
+              borderRadius: theme.custom.radius.pill,
               px: 3,
               py: 1,
-              color: "#fff",
+              color: theme.palette.primary.contrastText,
               borderColor: "transparent",
-              bgcolor: alpha("#ffffff", 0.08),
+              bgcolor: alpha(theme.palette.background.paper, 0.08),
               boxShadow: "0 10px 24px rgba(0,0,0,0.10)",
               "&:hover": {
                 borderColor: "transparent",
-                bgcolor: alpha("#ffffff", 0.12),
+                bgcolor: alpha(theme.palette.background.paper, 0.12),
               },
-            }}
+            })}
           >
             {t("hero.secondaryCta")}
           </Button>

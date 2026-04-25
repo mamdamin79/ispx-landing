@@ -1,4 +1,4 @@
-import { alpha, Box, Paper, Stack, Typography } from "@mui/material";
+import { alpha, Box, Paper, Stack, Typography, useTheme } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import type { NewsItem } from "../../data";
 
@@ -11,6 +11,7 @@ type RightSidebarProps = {
 
 export function RightSidebar({ newsItems, sponsorKeys }: RightSidebarProps) {
   const { t } = useTranslation();
+  const theme = useTheme();
 
   return (
     <Box
@@ -24,20 +25,23 @@ export function RightSidebar({ newsItems, sponsorKeys }: RightSidebarProps) {
       <Stack spacing={2}>
         <Paper
           elevation={0}
-          sx={{
-            borderRadius: { xs: 4, md: 5 },
+          sx={(theme) => ({
+            borderRadius: theme.custom.radius.panel,
             overflow: "hidden",
-            bgcolor: alpha("#ffffff", 0.95),
-            boxShadow: "0 20px 45px rgba(15, 23, 42, 0.09)",
-          }}
+            bgcolor: alpha(theme.palette.background.paper, 0.95),
+            boxShadow: theme.custom.shadow.panel,
+          })}
         >
           <Box
-            sx={{
+            sx={(theme) => ({
               p: { xs: 2, md: 2.5 },
-              background: "linear-gradient(180deg, #f8fbff 0%, #eef4fa 100%)",
-            }}
+              background: `linear-gradient(180deg, ${theme.custom.surface.muted} 0%, ${alpha(
+                theme.palette.primary.light,
+                0.12
+              )} 100%)`,
+            })}
           >
-            <Typography sx={{ fontWeight: 800, color: "#16324f" }}>
+            <Typography sx={{ fontWeight: 700, color: "text.primary" }}>
               {t("layout.news.title")}
             </Typography>
           </Box>
@@ -57,13 +61,13 @@ export function RightSidebar({ newsItems, sponsorKeys }: RightSidebarProps) {
               <Paper
                 key={item.titleKey}
                 elevation={0}
-                sx={{
+                sx={(theme) => ({
                   flexShrink: 0,
                   display: "flex",
                   flexDirection: "column",
                   overflow: "hidden",
-                  borderRadius: 3,
-                  bgcolor: "#ffffff",
+                  borderRadius: theme.custom.radius.card,
+                  bgcolor: theme.palette.background.paper,
                   boxShadow: "0 12px 26px rgba(15, 23, 42, 0.07)",
                   transition: "0.2s ease",
                   cursor: "pointer",
@@ -71,7 +75,7 @@ export function RightSidebar({ newsItems, sponsorKeys }: RightSidebarProps) {
                     transform: "translateY(-2px)",
                     boxShadow: "0 18px 32px rgba(15, 23, 42, 0.10)",
                   },
-                }}
+                })}
               >
                 {item.hasVisual ? (
                   <Box
@@ -83,20 +87,20 @@ export function RightSidebar({ newsItems, sponsorKeys }: RightSidebarProps) {
                       alignItems: "flex-end",
                       background:
                         index % 2 === 0
-                          ? "linear-gradient(135deg, #163a63 0%, #2563a6 100%)"
-                          : "linear-gradient(135deg, #1f766e 0%, #14b8a6 100%)",
+                          ? theme.custom.gradient.brand
+                          : `linear-gradient(135deg, ${theme.palette.secondary.main} 0%, ${theme.palette.primary.light} 100%)`,
                     }}
                   >
                     <Typography
-                      sx={{
+                      sx={(theme) => ({
                         fontSize: 11,
-                        fontWeight: 800,
-                        color: "#fff",
-                        bgcolor: alpha("#ffffff", 0.18),
+                        fontWeight: 700,
+                        color: theme.palette.primary.contrastText,
+                        bgcolor: alpha(theme.palette.background.paper, 0.18),
                         px: 1,
                         py: 0.5,
-                        borderRadius: 999,
-                      }}
+                        borderRadius: theme.custom.radius.pill,
+                      })}
                     >
                       {t(item.typeKey)}
                     </Typography>
@@ -108,8 +112,8 @@ export function RightSidebar({ newsItems, sponsorKeys }: RightSidebarProps) {
                     <Typography
                       sx={{
                         fontSize: 11,
-                        fontWeight: 800,
-                        color: "#2563a6",
+                        fontWeight: 700,
+                        color: "secondary.main",
                         mb: 0.6,
                       }}
                     >
@@ -118,9 +122,9 @@ export function RightSidebar({ newsItems, sponsorKeys }: RightSidebarProps) {
                   ) : null}
                   <Typography
                     sx={{
-                      fontWeight: 700,
+                      fontWeight: 600,
                       fontSize: { xs: 13, md: 13.5 },
-                      color: "#334155",
+                      color: "text.secondary",
                       lineHeight: 1.75,
                     }}
                   >
@@ -131,7 +135,7 @@ export function RightSidebar({ newsItems, sponsorKeys }: RightSidebarProps) {
                     sx={{
                       display: "block",
                       mt: 0.75,
-                      color: "#64748b",
+                      color: "text.secondary",
                       fontWeight: 600,
                     }}
                   >
@@ -145,14 +149,14 @@ export function RightSidebar({ newsItems, sponsorKeys }: RightSidebarProps) {
 
         <Paper
           elevation={0}
-          sx={{
+          sx={(theme) => ({
             p: { xs: 2, md: 2.5 },
-            borderRadius: { xs: 4, md: 5 },
-            bgcolor: alpha("#ffffff", 0.95),
-            boxShadow: "0 20px 44px rgba(15, 23, 42, 0.08)",
-          }}
+            borderRadius: theme.custom.radius.panel,
+            bgcolor: alpha(theme.palette.background.paper, 0.95),
+            boxShadow: theme.custom.shadow.panel,
+          })}
         >
-          <Typography sx={{ fontWeight: 800, color: "#16324f", mb: 1.5 }}>
+          <Typography sx={{ fontWeight: 700, color: "text.primary", mb: 1.5 }}>
             {t("layout.notice.title")}
           </Typography>
           <Stack spacing={1.2}>
@@ -160,16 +164,16 @@ export function RightSidebar({ newsItems, sponsorKeys }: RightSidebarProps) {
               <Paper
                 key={itemKey}
                 elevation={0}
-                sx={{
+                sx={(theme) => ({
                   p: 1.5,
-                  borderRadius: 3,
-                  bgcolor: alpha("#f8fbff", 0.95),
-                  boxShadow: "0 10px 22px rgba(15, 23, 42, 0.06)",
-                }}
+                  borderRadius: theme.custom.radius.control,
+                  bgcolor: theme.custom.surface.muted,
+                  boxShadow: theme.custom.shadow.soft,
+                })}
               >
                 <Typography
                   variant="body2"
-                  sx={{ lineHeight: 1.9, color: "#334155" }}
+                  sx={{ lineHeight: 1.9, color: "text.secondary" }}
                 >
                   {t(itemKey)}
                 </Typography>

@@ -26,7 +26,7 @@ export function LoginPage() {
             component={RouterLink}
             to={toLocalizedPath("/auth/register")}
             underline="hover"
-            sx={{ color: "#2563a6", fontWeight: 700 }}
+            sx={{ color: "secondary.main", fontWeight: 600 }}
           >
             {t("auth.login.createAccount")}
           </AuthTextLink>
@@ -53,7 +53,7 @@ export function LoginPage() {
             component={RouterLink}
             to={toLocalizedPath("/auth/forgot-password")}
             underline="hover"
-            sx={{ color: "#2563a6", fontWeight: 700 }}
+            sx={{ color: "secondary.main", fontWeight: 600 }}
           >
             {t("auth.login.forgotPassword")}
           </AuthTextLink>
@@ -61,12 +61,12 @@ export function LoginPage() {
         <Button
           variant="contained"
           size="large"
-          sx={{
+          sx={(theme) => ({
             py: 1.2,
             borderRadius: 999,
-            bgcolor: "#163a63",
-            boxShadow: "0 14px 28px rgba(22, 58, 99, 0.18)",
-          }}
+            bgcolor: theme.palette.primary.main,
+            boxShadow: theme.custom.shadow.brandSoft,
+          })}
         >
           {t("auth.login.submit")}
         </Button>

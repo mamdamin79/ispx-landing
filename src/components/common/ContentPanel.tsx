@@ -15,21 +15,29 @@ export function ContentPanel({
   return (
     <Paper
       elevation={0}
-      sx={{
-        borderRadius: { xs: 4, md: 5 },
+      sx={(theme) => ({
+        borderRadius: theme.custom.radius.panel,
         overflow: "hidden",
-        bgcolor: alpha("#ffffff", 0.96),
-        boxShadow: "0 20px 44px rgba(15, 23, 42, 0.08)",
-      }}
+        bgcolor: alpha(theme.palette.background.paper, 0.96),
+        boxShadow: theme.custom.shadow.panel,
+      })}
     >
       <Box
-        sx={{
+        sx={(theme) => ({
           px: { xs: 2, md: 3 },
           py: { xs: 1.8, md: 2.2 },
-          background: "linear-gradient(180deg, #f8fbff 0%, #eef4fa 100%)",
-        }}
+          background: `linear-gradient(180deg, ${theme.custom.surface.muted} 0%, ${alpha(
+            theme.palette.primary.light,
+            0.12
+          )} 100%)`,
+        })}
       >
-        <Typography sx={{ fontWeight: 800, color: "#16324f" }}>
+        <Typography
+          sx={(theme) => ({
+            fontWeight: 700,
+            color: theme.custom.text.heading,
+          })}
+        >
           {title}
         </Typography>
       </Box>

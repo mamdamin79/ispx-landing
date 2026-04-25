@@ -30,15 +30,15 @@ export function FaqAccordionList({ items, t }: FaqAccordionListProps) {
             key={item.questionKey}
             disableGutters
             elevation={0}
-            sx={{
-              borderRadius: 4,
+            sx={(theme) => ({
+              borderRadius: theme.custom.radius.card,
               overflow: "hidden",
-              bgcolor: alpha("#ffffff", 0.95),
-              boxShadow: "0 16px 32px rgba(15, 23, 42, 0.08)",
+              bgcolor: alpha(theme.palette.background.paper, 0.95),
+              boxShadow: theme.custom.shadow.panel,
               border: "1px solid",
-              borderColor: alpha("#16324f", 0.08),
+              borderColor: theme.custom.border.subtle,
               "&::before": { display: "none" },
-            }}
+            })}
           >
             <AccordionSummary
               aria-controls={`${panelId}-content`}
@@ -59,26 +59,30 @@ export function FaqAccordionList({ items, t }: FaqAccordionListProps) {
               }}
               expandIcon={
                 <Box
-                  sx={{
+                  sx={(theme) => ({
                     width: 32,
                     height: 32,
                     borderRadius: "50%",
                     display: "grid",
                     placeItems: "center",
-                    bgcolor: alpha("#e6f0fa", 0.95),
-                    color: "#16324f",
+                    bgcolor: alpha(theme.palette.primary.light, 0.14),
+                    color: theme.custom.text.heading,
                     fontSize: "1.2rem",
-                    fontWeight: 700,
+                    fontWeight: 600,
                     border: "1px solid",
-                    borderColor: alpha("#16324f", 0.08),
-                  }}
+                    borderColor: theme.custom.border.subtle,
+                  })}
                 >
                   +
                 </Box>
               }
             >
               <Typography
-                sx={{ fontWeight: 800, color: "#16324f", lineHeight: 1.9 }}
+                sx={(theme) => ({
+                  fontWeight: 700,
+                  color: theme.custom.text.heading,
+                  lineHeight: 1.9,
+                })}
               >
                 {t(item.questionKey)}
               </Typography>
@@ -92,13 +96,13 @@ export function FaqAccordionList({ items, t }: FaqAccordionListProps) {
               }}
             >
               <Box
-                sx={{
+                sx={(theme) => ({
                   p: 1.6,
-                  borderRadius: 3,
-                  bgcolor: alpha("#f8fbff", 0.95),
+                  borderRadius: theme.custom.radius.control,
+                  bgcolor: theme.custom.surface.muted,
                   border: "1px solid",
-                  borderColor: alpha("#0f172a", 0.06),
-                }}
+                  borderColor: alpha(theme.palette.text.primary, 0.06),
+                })}
               >
                 <Typography sx={{ color: "text.secondary", lineHeight: 2 }}>
                   {t(item.answerKey)}

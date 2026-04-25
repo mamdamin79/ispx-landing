@@ -48,12 +48,12 @@ export function AboutPage() {
                 <Paper
                   key={section.key}
                   elevation={0}
-                  sx={{
+                  sx={(theme) => ({
                     p: { xs: 1.65, sm: 2.1, md: 2.3 },
                     borderRadius: 3.5,
-                    bgcolor: alpha("#ffffff", 0.94),
-                    boxShadow: "0 12px 26px rgba(15, 23, 42, 0.06)",
-                  }}
+                    bgcolor: theme.custom.surface.soft,
+                    boxShadow: theme.custom.shadow.card,
+                  })}
                 >
                   <Stack
                     direction="row"
@@ -62,32 +62,32 @@ export function AboutPage() {
                     sx={{ mb: 0.8, columnGap: 1.1 }}
                   >
                     <Box
-                      sx={{
+                      sx={(theme) => ({
                         width: 32,
                         height: 32,
                         borderRadius: "50%",
                         display: "grid",
                         placeItems: "center",
-                        color: "#163a63",
-                        bgcolor: alpha("#e6f0fa", 0.95),
+                        color: theme.palette.primary.main,
+                        bgcolor: alpha(theme.palette.primary.light, 0.14),
                         border: "1px solid",
-                        borderColor: alpha("#16324f", 0.08),
+                        borderColor: theme.custom.border.subtle,
                         flexShrink: 0,
-                      }}
+                      })}
                     >
                       <SectionIcon sx={{ fontSize: 20 }} />
                     </Box>
                     <Typography
-                      sx={{
+                      sx={(theme) => ({
                         display: "flex",
                         alignItems: "center",
                         minHeight: 32,
-                        fontWeight: 800,
-                        color: "#16324f",
+                        fontWeight: 700,
+                        color: theme.custom.text.heading,
                         marginInlineStart: "2px",
                         fontSize: { xs: "0.98rem", sm: "1.04rem" },
                         lineHeight: 1.65,
-                      }}
+                      })}
                     >
                       {t(`${section.key}.title`)}
                     </Typography>
@@ -108,12 +108,12 @@ export function AboutPage() {
 
           <Paper
             elevation={0}
-            sx={{
+            sx={(theme) => ({
               p: { xs: 1.7, sm: 2.2, md: 2.4 },
               borderRadius: 3.5,
-              bgcolor: alpha("#ffffff", 0.94),
-              boxShadow: "0 12px 26px rgba(15, 23, 42, 0.06)",
-            }}
+              bgcolor: theme.custom.surface.soft,
+              boxShadow: theme.custom.shadow.card,
+            })}
           >
             <Stack
               direction="row"
@@ -122,31 +122,31 @@ export function AboutPage() {
               sx={{ mb: 1, columnGap: 1.1 }}
             >
               <Box
-                sx={{
+                sx={(theme) => ({
                   width: 32,
                   height: 32,
                   borderRadius: "50%",
                   display: "grid",
                   placeItems: "center",
-                  color: "#163a63",
-                  bgcolor: alpha("#e6f0fa", 0.95),
+                  color: theme.palette.primary.main,
+                  bgcolor: alpha(theme.palette.primary.light, 0.14),
                   border: "1px solid",
-                  borderColor: alpha("#16324f", 0.08),
+                  borderColor: theme.custom.border.subtle,
                   flexShrink: 0,
-                }}
+                })}
               >
                 <TrackChangesRoundedIcon sx={{ fontSize: 20 }} />
               </Box>
               <Typography
-                sx={{
+                sx={(theme) => ({
                   display: "flex",
                   alignItems: "center",
                   minHeight: 32,
-                  fontWeight: 800,
-                  color: "#16324f",
+                  fontWeight: 700,
+                  color: theme.custom.text.heading,
                   marginInlineStart: "2px",
                   fontSize: { xs: "1rem", sm: "1.08rem" },
-                }}
+                })}
               >
                 {t("about.section.3.title")}
               </Typography>
@@ -165,13 +165,13 @@ export function AboutPage() {
               {aboutObjectiveKeys.map((itemKey) => (
                 <Box
                   key={itemKey}
-                  sx={{
+                  sx={(theme) => ({
                     p: { xs: 0.95, sm: 1.1 },
                     borderRadius: 2.5,
-                    bgcolor: alpha("#f8fbff", 0.95),
+                    bgcolor: theme.custom.surface.muted,
                     border: "1px solid",
-                    borderColor: alpha("#0f172a", 0.06),
-                  }}
+                    borderColor: alpha(theme.palette.text.primary, 0.06),
+                  })}
                 >
                   <Typography
                     sx={{
@@ -189,12 +189,12 @@ export function AboutPage() {
 
           <Paper
             elevation={0}
-            sx={{
+            sx={(theme) => ({
               p: { xs: 1.7, sm: 2.2, md: 2.4 },
               borderRadius: 3.5,
-              bgcolor: alpha("#ffffff", 0.94),
-              boxShadow: "0 12px 26px rgba(15, 23, 42, 0.06)",
-            }}
+              bgcolor: theme.custom.surface.soft,
+              boxShadow: theme.custom.shadow.card,
+            })}
           >
             <Stack
               direction="row"
@@ -203,31 +203,31 @@ export function AboutPage() {
               sx={{ mb: 1, columnGap: 1.1 }}
             >
               <Box
-                sx={{
+                sx={(theme) => ({
                   width: 32,
                   height: 32,
                   borderRadius: "50%",
                   display: "grid",
                   placeItems: "center",
-                  color: "#163a63",
-                  bgcolor: alpha("#e6f0fa", 0.95),
+                  color: theme.palette.primary.main,
+                  bgcolor: alpha(theme.palette.primary.light, 0.14),
                   border: "1px solid",
-                  borderColor: alpha("#16324f", 0.08),
+                  borderColor: theme.custom.border.subtle,
                   flexShrink: 0,
-                }}
+                })}
               >
                 <InsightsRoundedIcon sx={{ fontSize: 20 }} />
               </Box>
               <Typography
-                sx={{
+                sx={(theme) => ({
                   display: "flex",
                   alignItems: "center",
                   minHeight: 32,
-                  fontWeight: 800,
-                  color: "#16324f",
+                  fontWeight: 700,
+                  color: theme.custom.text.heading,
                   marginInlineStart: "2px",
                   fontSize: { xs: "1rem", sm: "1.08rem" },
-                }}
+                })}
               >
                 {t("about.section.4.title")}
               </Typography>
@@ -249,31 +249,31 @@ export function AboutPage() {
               sx={{ mb: 0.8, columnGap: 1.1 }}
             >
               <Box
-                sx={{
+                sx={(theme) => ({
                   width: 32,
                   height: 32,
                   borderRadius: "50%",
                   display: "grid",
                   placeItems: "center",
-                  color: "#163a63",
-                  bgcolor: alpha("#e6f0fa", 0.95),
+                  color: theme.palette.primary.main,
+                  bgcolor: alpha(theme.palette.primary.light, 0.14),
                   border: "1px solid",
-                  borderColor: alpha("#16324f", 0.08),
+                  borderColor: theme.custom.border.subtle,
                   flexShrink: 0,
-                }}
+                })}
               >
                 <Groups2RoundedIcon sx={{ fontSize: 20 }} />
               </Box>
               <Typography
-                sx={{
+                sx={(theme) => ({
                   display: "flex",
                   alignItems: "center",
                   minHeight: 32,
-                  fontWeight: 800,
-                  color: "#16324f",
+                  fontWeight: 700,
+                  color: theme.custom.text.heading,
                   marginInlineStart: "2px",
                   fontSize: { xs: "1rem", sm: "1.08rem" },
-                }}
+                })}
               >
                 {t("about.section.5.title")}
               </Typography>
@@ -296,31 +296,31 @@ export function AboutPage() {
               sx={{ mb: 1, columnGap: 1.1 }}
             >
               <Box
-                sx={{
+                sx={(theme) => ({
                   width: 32,
                   height: 32,
                   borderRadius: "50%",
                   display: "grid",
                   placeItems: "center",
-                  color: "#163a63",
-                  bgcolor: alpha("#e6f0fa", 0.95),
+                  color: theme.palette.primary.main,
+                  bgcolor: alpha(theme.palette.primary.light, 0.14),
                   border: "1px solid",
-                  borderColor: alpha("#16324f", 0.08),
+                  borderColor: theme.custom.border.subtle,
                   flexShrink: 0,
-                }}
+                })}
               >
                 <GppGoodRoundedIcon sx={{ fontSize: 20 }} />
               </Box>
               <Typography
-                sx={{
+                sx={(theme) => ({
                   display: "flex",
                   alignItems: "center",
                   minHeight: 32,
-                  fontWeight: 800,
-                  color: "#16324f",
+                  fontWeight: 700,
+                  color: theme.custom.text.heading,
                   marginInlineStart: "2px",
                   fontSize: { xs: "1rem", sm: "1.08rem" },
-                }}
+                })}
               >
                 {t("about.enterpriseAudience.title")}
               </Typography>
@@ -329,13 +329,13 @@ export function AboutPage() {
               {aboutEnterpriseAudienceKeys.map((itemKey) => (
                 <Box
                   key={itemKey}
-                  sx={{
+                  sx={(theme) => ({
                     p: { xs: 0.95, sm: 1.1 },
                     borderRadius: 2.5,
-                    bgcolor: alpha("#f8fbff", 0.95),
+                    bgcolor: theme.custom.surface.muted,
                     border: "1px solid",
-                    borderColor: alpha("#0f172a", 0.06),
-                  }}
+                    borderColor: alpha(theme.palette.text.primary, 0.06),
+                  })}
                 >
                   <Typography
                     sx={{

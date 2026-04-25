@@ -19,21 +19,24 @@ export function MainContent({
   return (
     <Paper
       elevation={0}
-      sx={{
-        borderRadius: { xs: 4, md: 5 },
+      sx={(theme) => ({
+        borderRadius: theme.custom.radius.panel,
         overflow: "hidden",
-        bgcolor: alpha("#ffffff", 0.96),
-        boxShadow: "0 20px 44px rgba(15, 23, 42, 0.08)",
-      }}
+        bgcolor: alpha(theme.palette.background.paper, 0.96),
+        boxShadow: theme.custom.shadow.panel,
+      })}
     >
       <Box
-        sx={{
+        sx={(theme) => ({
           px: { xs: 2, md: 3 },
           py: { xs: 1.8, md: 2.2 },
-          background: "linear-gradient(180deg, #f8fbff 0%, #eef4fa 100%)",
-        }}
+          background: `linear-gradient(180deg, ${theme.custom.surface.muted} 0%, ${alpha(
+            theme.palette.primary.light,
+            0.12
+          )} 100%)`,
+        })}
       >
-        <Typography sx={{ fontWeight: 800, color: "#16324f" }}>
+        <Typography sx={{ fontWeight: 700, color: "text.primary" }}>
           {t(titleKey)}
         </Typography>
       </Box>
@@ -47,17 +50,17 @@ export function MainContent({
         </Typography>
 
         <Box
-          sx={{
+          sx={(theme) => ({
             minHeight: { xs: 220, sm: 280, md: 340 },
-            borderRadius: 4,
+            borderRadius: theme.custom.radius.card,
             p: { xs: 2, md: 3 },
-            bgcolor: "#f8fbfd",
+            bgcolor: theme.custom.surface.muted,
             boxShadow: "inset 0 2px 12px rgba(15, 23, 42, 0.04)",
-          }}
+          })}
         >
           <Typography
             variant="h6"
-            sx={{ fontWeight: 700, color: "#16324f", mb: 1 }}
+            sx={{ fontWeight: 600, color: "text.primary", mb: 1 }}
           >
             {t(boxTitleKey)}
           </Typography>

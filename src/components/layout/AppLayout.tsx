@@ -24,16 +24,16 @@ export function AppLayout() {
   return (
     <Box
       dir={getDirection(language)}
-      sx={{
+      sx={(theme) => ({
         minHeight: "100vh",
         background: `
           radial-gradient(circle at top right, ${alpha(
-            "#1d4ed8",
+            theme.palette.secondary.main,
             0.08
           )}, transparent 22%),
-          linear-gradient(180deg, #f4f7fb 0%, #eef3f8 100%)
+          linear-gradient(180deg, ${alpha(theme.palette.background.default, 0.72)} 0%, ${theme.palette.background.default} 100%)
         `,
-      }}
+      })}
     >
       <Header navItems={navItems} />
       <PageShell
