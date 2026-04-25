@@ -58,8 +58,7 @@ export function AboutPage() {
                   <Stack
                     direction="row"
                     spacing={1}
-                    alignItems="center"
-                    sx={{ mb: 0.8, columnGap: 1.1 }}
+                    sx={{ mb: 0.8, columnGap: 1.1, alignItems: "center" }}
                   >
                     <Box
                       sx={(theme) => ({
@@ -118,8 +117,7 @@ export function AboutPage() {
             <Stack
               direction="row"
               spacing={1}
-              alignItems="center"
-              sx={{ mb: 1, columnGap: 1.1 }}
+              sx={{ mb: 1, columnGap: 1.1, alignItems: "center" }}
             >
               <Box
                 sx={(theme) => ({
@@ -199,8 +197,7 @@ export function AboutPage() {
             <Stack
               direction="row"
               spacing={1}
-              alignItems="center"
-              sx={{ mb: 1, columnGap: 1.1 }}
+              sx={{ mb: 1, columnGap: 1.1, alignItems: "center" }}
             >
               <Box
                 sx={(theme) => ({
@@ -245,8 +242,7 @@ export function AboutPage() {
             <Stack
               direction="row"
               spacing={1}
-              alignItems="center"
-              sx={{ mb: 0.8, columnGap: 1.1 }}
+              sx={{ mb: 0.8, columnGap: 1.1, alignItems: "center" }}
             >
               <Box
                 sx={(theme) => ({
@@ -292,8 +288,7 @@ export function AboutPage() {
             <Stack
               direction="row"
               spacing={1}
-              alignItems="center"
-              sx={{ mb: 1, columnGap: 1.1 }}
+              sx={{ mb: 1, columnGap: 1.1, alignItems: "center" }}
             >
               <Box
                 sx={(theme) => ({
